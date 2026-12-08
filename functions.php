@@ -44,17 +44,17 @@ function webpUrl($url) {
 function theme_scripts() {
   // css
   wp_enqueue_style( 'theme-style', get_stylesheet_uri(), array(), _S_VERSION );
-  wp_enqueue_style( 'bootstrap-css',get_template_directory_uri() . '/assets/bootstrap/css/bootstrap.min.css');
+  wp_enqueue_style( 'theme-fonts', get_template_directory_uri() . '/assets/css/fonts.css', array(), '1.0' );
+  wp_enqueue_style( 'all-styles', get_template_directory_uri() . '/assets/css/all.css', array(), '5.15.3' );
+  wp_enqueue_style( 'libraries-styles', get_template_directory_uri() . '/assets/css/libraries.css', array(), '4.5.0' );
   wp_enqueue_style( 'custom-styles', get_template_directory_uri() . '/assets/css/style.min.css', array(), '1.0' );
-  wp_enqueue_style('slick-css', get_template_directory_uri() . '/assets/slick/css/slick.min.css', array(), '1.8.1');
-  wp_enqueue_style('slick-theme-css',  get_template_directory_uri() . '/assets/slick/css/slick-theme.min.css', array('slick-css'), '1.8.1');
-  wp_enqueue_style( 'additional-styles', get_template_directory_uri() . '/assets/custom/css/custom.css', array(), '1.0' );
+  wp_enqueue_style( 'custom-css', get_template_directory_uri() . '/assets/css/custom.css', array(), '1.0' );
   wp_style_add_data( 'theme-style', 'rtl', 'replace' );
 // js
-  wp_enqueue_script('bootstrap-js',get_template_directory_uri() . '/assets/bootstrap/js/bootstrap.bundle.min.js',array('jquery'), _S_VERSION, true );
-  wp_enqueue_script( 'custom-js', get_template_directory_uri() . '/assets/js/main.min.js', array(), _S_VERSION, true );
-  wp_enqueue_script('slick-js', get_template_directory_uri() . '/assets/slick/js/slick.min.js', array('jquery'), '1.8.1', true);
-  wp_enqueue_script( 'additional-js', get_template_directory_uri() . '/assets/custom/js/custom.js', array(), _S_VERSION, true );
+  wp_enqueue_script( 'jquery-js', get_template_directory_uri() . '/assets/js/jquery-3.5.1.min.js', array(), '3.5.1', true );
+  wp_enqueue_script( 'plugins-js', get_template_directory_uri() . '/assets/js/plugins.js', array(), '1.0.1', true );
+  wp_enqueue_script( 'main-js', get_template_directory_uri() . '/assets/js/main.min.js', array(), '1.0', true );
+  wp_enqueue_script( 'custom-js', get_template_directory_uri() . '/assets/js/custom.js', array(), '1.0', true );
 }
 add_action( 'wp_enqueue_scripts', 'theme_scripts' );
 
