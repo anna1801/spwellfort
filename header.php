@@ -7,137 +7,132 @@
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
 
-    <header class="header header-layout3" id="site-header">
-        <div class="header-topbar">
-            <div class="container-fluid">
-                <div class="row align-items-center">
-                    <div class="col-12">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <ul class="contact__list d-flex flex-wrap align-items-center list-unstyled mb-0">
-                                <li>
-                                    <button class="miniPopup-emergency-trigger" type="button">24/7 Emergency</button>
-                                    <div id="miniPopup-emergency" class="miniPopup miniPopup-emergency text-center">
-                                        <div class="emergency__icon">
-                                            <i class="icon-call3"></i>
-                                        </div>
-                                        <a href="tel:+918138002011" class="phone__number">
-                                            <i class="icon-phone"></i> <span>+91 81380 02011</span>
-                                        </a>
-                                        <p>Please feel free to contact our friendly reception staff with any general or medical enquiry.
-                                        </p>
-                                        <a href="appointment.html" class="btn btn__secondary btn__link btn__block">
-                                            <span>Make Appointment</span> <i class="icon-arrow-right"></i>
-                                        </a>
-                                    </div>
-                                    <!-- /.miniPopup-emergency -->
-                                </li>
-                                <li>
-                                    <i class="icon-phone"></i><a href="tel:+5565454117">Emergency Line: 0471-4567890 / 0471-3102102</a>
-                                </li>
-                                <li>
-                                    <i class="icon-location"></i><a href="#">SP Well Fort, Ashramam Lane, Sasthamangalam</a>
-                                </li>
-                                <!--<li>-->
-                                <!--    <i class="icon-clock"></i><a href="contact-us.html">Mon - Fri: 8:00 am - 7:00 pm</a>-->
-                                <!--</li>-->
-                            </ul>
-                            <!-- /.contact__list -->
-                            <div class="d-flex">
-                                <ul class="social-icons list-unstyled mb-0 mr-30">
-                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
-                                </ul>
-                                <!-- /.social-icons -->
+    <header class="site-header" id="site-header">
 
-                            </div>
-                        </div>
+        <?php if (have_rows('contact', 'option')) : ?>
+            <div class="site-header__topbar">
+                <div class="site-header__topbar-inner">
+                    <div class="header-call">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <?php 
+                            $contact_details_label = get_field('contact_details_label', 'option');
+                            if($contact_details_label) :
+                                echo '<span class="header-call__label">'.$contact_details_label.'</span>';
+                            endif;
+                        ?>
+                        <span class="header-call__numbers">
+                            <?php
+                                $is_first = true;
+                                while (have_rows('contact', 'option')) : the_row();
+                                    $phone_number = get_sub_field('phone_number');
+                                    if ( ! $is_first ) {
+                                        echo '<span class="header-call__sep">/</span>';
+                                    }
+                                    echo '<a href="tel:' . esc_attr( $phone_number ) . '">' . esc_attr( $phone_number ) . '</a>';
+                                    $is_first = false;
+                                endwhile;
+                            ?>
+                        </span>
                     </div>
-                    <!-- /.col-12 -->
                 </div>
-                <!-- /.row -->
             </div>
-            <!-- /.container -->
+        <?php endif; ?>
+
+        <div class="site-header__inner">
+            <a class="site-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+                <?php 
+                    $header_logo = get_field('header_logo', 'option');
+                    if($header_logo) {
+                        echo '<img src="'.esc_url( $header_logo['url'] ).'" alt="'.esc_attr( $header_logo['alt'] ).'">';
+                    } else {
+                        echo '<span class="site-header__title">'.esc_html( get_bloginfo( 'name' ) ).'</span>';
+                    }
+                ?>
+            </a>
+
+            <nav class="site-header__nav" aria-label="Primary">
+                <?php
+                wp_nav_menu( array(
+                    'theme_location' => 'header-menu',
+                    'container'      => false,
+                    'menu_class'     => 'site-nav',
+                    'items_wrap'     => '<ul class="%2$s">%3$s</ul>',
+                    'depth'          => 2,
+                    'walker'         => new SPWF_Header_Menu_Walker(),
+                    'fallback_cb'    => false,
+                ) );
+                ?>
+            </nav>
+
+            <div class="site-header__actions">
+                <button class="site-header__dots" type="button" aria-label="Open menu" aria-controls="site-sidebar" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true">
+                        <circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/>
+                        <circle cx="3" cy="10" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="17" cy="10" r="2"/>
+                        <circle cx="3" cy="17" r="2"/><circle cx="10" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+                    </svg>
+                </button>
+            </div>
         </div>
-        <!-- /.header-top -->
-        <!-- /.header-top -->
-        <nav class="navbar navbar-expand-lg sticky-navbar">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">
-                    <img src="assets/images/logo/logo-light.png" class="logo-light" alt="logo">
-                    <img src="assets/images/logo/logo-dark.png" class="logo-dark" alt="logo">
-                </a>
-                <button class="navbar-toggler" type="button">
-        <span class="menu-lines"><span></span></span>
-        </button>
-                <div class="collapse navbar-collapse" id="mainNavigation">
-                    <ul class="navbar-nav mr-auto">
-                        <li class="nav__item">
-                            <a href="#" class="nav__item-link active">Home</a>
-                        </li>
-                        <!-- /.nav-item -->
-                        <li class="nav__item">
-                            <a href="#" class="nav__item-link">About</a>
-                        </li>
-
-                        <!-- /.nav-item -->
-                        <li class="nav__item has-dropdown">
-                            <a href="#" data-toggle="dropdown" class="dropdown-toggle nav__item-link">Center of Excellence</a>
-                            <ul class="dropdown-menu">
-                                <li class="nav__item">
-                                    <a href="departments.html" class="nav__item-link">Orthopedic And Sports Medicine </a>
-                                </li>
-                                <!-- /.nav-item -->
-                                <li class="nav__item">
-                                    <a href="departments-single.html" class="nav__item-link">Robotic, Laparoscopic & General Surgery</a>
-                                </li>
-
-                                <li class="nav__item">
-                                    <a href="departments.html" class="nav__item-link">Ent & Laryngology </a>
-                                </li>
-                                <!-- /.nav-item -->
-                                <li class="nav__item">
-                                    <a href="departments-single.html" class="nav__item-link">Urology</a>
-                                </li>
-                                <!-- /.nav-item -->
-                            </ul>
-                            <!-- /.dropdown-menu -->
-                        </li>
-                        <!-- /.nav-item -->
-                        <li class="nav__item has-dropdown">
-                            <a href="#" class="nav__item-link">Doctor</a>
-                        </li>
-                        <!--<li class="nav__item has-dropdown">-->
-                        <!--    <a href="#" class="nav__item-link">Health Packages</a>-->
-                        <!--</li>-->
-                        <li class="nav__item has-dropdown">
-                            <a href="#" class="nav__item-link">Home Care</a>
-                        </li>
-                        <!-- /.nav-item -->
-                        <li class="nav__item">
-                            <a href="contact-us.html" class="nav__item-link">Contact</a>
-                        </li>
-                        <!-- /.nav-item -->
-                    </ul>
-                    <!-- /.navbar-nav -->
-                    <button class="close-mobile-menu d-block d-lg-none"><i class="fas fa-times"></i></button>
-                </div>
-                <!-- /.navbar-collapse -->
-                <!-- <button class="action__btn-search"><i class="fa fa-search"></i></button> -->
-                <div class="d-none d-xl-flex align-items-center position-relative ml-30">
-                    <a href="appointment.html" class="btn btn__primary btn__rounded ml-30">
-                        <i class="icon-calendar"></i>
-                        <span>Appointment</span>
-                    </a>
-                </div>
-            </div>
-            <!-- /.container -->
-        </nav>
-        
-        
-        
-        <!-- /.navabr -->
     </header>
+
+    <div class="site-sidebar__overlay" data-sidebar-close></div>
+
+    <aside class="site-sidebar" id="site-sidebar" aria-label="Site menu" aria-hidden="true">
+        <div class="site-sidebar__head">
+            <a class="site-sidebar__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+                <?php 
+                    $header_sidebar_logo = get_field('header_sidebar_logo', 'option');
+                    if($header_sidebar_logo) {
+                        echo '<img src="'.esc_url( $header_sidebar_logo['url'] ).'" alt="'.esc_attr( $header_sidebar_logo['alt'] ).'">';
+                    } else {
+                        echo '<span class="site-header__title">'.esc_html( get_bloginfo( 'name' ) ).'</span>';
+                    }
+                ?>
+            </a>
+            <button class="site-sidebar__close" type="button" aria-label="Close menu" data-sidebar-close>
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="site-sidebar__body">
+            <?php
+                wp_nav_menu( array(
+                    'theme_location' => 'sidebar-header-menu',
+                    'container'      => false,
+                    'menu_class'     => 'sidebar-nav',
+                    'items_wrap'     => '<ul class="%2$s">%3$s</ul>',
+                    'depth'          => 1,
+                    'fallback_cb'    => false,
+                ) );
+            ?> 
+            <?php if (have_rows('contact', 'option')) : ?>
+                <div class="sidebar-call">
+                    <?php 
+                        $contact_details_label = get_field('contact_details_label', 'option');
+                        if($contact_details_label) :
+                            echo '<span class="sidebar-call__label">'.$contact_details_label.'</span>';
+                        endif;
+                    
+                        while (have_rows('contact', 'option')) : the_row();
+                            $phone_number = get_sub_field('phone_number');
+                            echo '<a href="tel:' . esc_attr( $phone_number ) . '" class="sidebar-call__number"> <i class="fas fa-phone-alt" aria-hidden="true"></i>' . esc_attr( $phone_number ) . '</a>';
+                        endwhile;
+                    ?>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <?php 
+            $appointment_button = get_field('appointment_button', 'option');
+            if($appointment_button) :
+                echo '<div class="site-sidebar__foot">
+                    <a href="'.esc_url( $appointment_button['url'] ).'" target="'.$appointment_button['target'].'" class="header-btn header-btn--block">'.$appointment_button['title'].'</a>
+                </div>';
+            endif;
+        ?>
+    </aside>
 
     <main class="wrapper">

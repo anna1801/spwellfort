@@ -143,5 +143,6 @@ textarea {
     html,
     body {
         overflow-x: hidden;
+        overflow-x: clip; // hidden turns body into a scroll box that crops the header dropdowns and breaks sticky
     }
 }

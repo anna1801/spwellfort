@@ -17,6 +17,7 @@ add_action( 'after_setup_theme', 'theme_setup' );
 /* Register menu */
 function register_my_menu() {
   register_nav_menu('header-menu',__( 'Header Menu' ));
+  register_nav_menu('sidebar-header-menu',__( 'Sidebar Header Menu' ));
   register_nav_menu('footer-menu',__( 'Footer menu' ));
 }
 add_action( 'init', 'register_my_menu' );
@@ -49,6 +50,7 @@ function theme_scripts() {
   wp_enqueue_style( 'libraries-styles', get_template_directory_uri() . '/assets/css/libraries.css', array(), '4.5.0' );
   wp_enqueue_style( 'custom-styles', get_template_directory_uri() . '/assets/css/style.min.css', array(), '1.0' );
   wp_enqueue_style( 'custom-css', get_template_directory_uri() . '/assets/css/custom.css', array(), '1.0' );
+  wp_enqueue_style( 'dashicons' ); // ACF icon picker icons in the header menu
   wp_style_add_data( 'theme-style', 'rtl', 'replace' );
 // js
   wp_enqueue_script( 'jquery-js', get_template_directory_uri() . '/assets/js/jquery-3.5.1.min.js', array(), '3.5.1', true );
@@ -63,5 +65,6 @@ add_filter('wpcf7_autop_or_not', '__return_false');
 
 // custom functions
 require get_template_directory() . '/includes/custom.php';
+require get_template_directory() . '/includes/header-menu.php';
 
 ?>
