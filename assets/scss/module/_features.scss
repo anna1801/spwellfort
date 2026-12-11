@@ -147,6 +147,10 @@
     .feature-item-custom {
         overflow: hidden;
         background-color: $color-primary;
+        // Centre the content vertically when the box stretches to the features height
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
 
         &:before {
             font-family: icomoon;
@@ -173,6 +177,122 @@
             line-height: 1.5;
             height: auto;
             @include prefix(transform, scale(1), webkit moz ms o);
+        }
+    }
+}
+
+// Features box: one rounded white box with dividers between items, at every screen size
+.features-layout3 {
+    .feature-wrapper {
+        overflow: hidden;
+        margin: 10px 0;
+        border-radius: 15px;
+        background-color: $color-white;
+        box-shadow: 0px 5px 83px 0px rgba(9, 29, 62, 0.08);
+
+        .feature-item {
+            height: 100%;
+            margin: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        // Carousel (more than 3 items): equal height slides, divider on the left of every slide,
+        // the first visible one is pulled out of view
+        &.feature-carousel {
+            .slick-list {
+                margin-left: -2px;
+            }
+
+            .slick-track {
+                display: flex;
+            }
+
+            .slick-slide {
+                position: relative;
+                height: auto;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    z-index: 1;
+                    width: 2px;
+                    height: 100%;
+                    background-color: #e6e8eb;
+                }
+            }
+        }
+    }
+}
+
+// Phones: grid items stack, so divide them with a horizontal line
+@media (max-width:767px) {
+    .features-layout3 .feature-wrapper>[class*="col-"]+[class*="col-"] {
+        border-top: 2px solid #e6e8eb;
+    }
+}
+
+// Tablet and up: 3 items per row, full height divider between items in the same row only
+@media (min-width:768px) {
+    .features-layout3 .feature-wrapper>[class*="col-"]:not(:nth-child(3n)):not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        width: 2px;
+        height: 100%;
+        background-color: #e6e8eb;
+    }
+}
+
+// Fewer than 3 features: shrink the wrapper so each item stays 1/3 of it
+@media (min-width:768px) and (max-width:991px) {
+    .features-layout3 {
+        .features-count-1 {
+            flex: 0 0 33.333333%;
+            max-width: 33.333333%;
+
+            .feature-wrapper>[class*="col-"] {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+
+        .features-count-2 {
+            flex: 0 0 66.666667%;
+            max-width: 66.666667%;
+
+            .feature-wrapper>[class*="col-"] {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+    }
+}
+
+@media (min-width:992px) {
+    .features-layout3 {
+        .features-count-1 {
+            flex: 0 0 22.222222%;
+            max-width: 22.222222%;
+
+            .feature-wrapper>[class*="col-"] {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+
+        .features-count-2 {
+            flex: 0 0 44.444444%;
+            max-width: 44.444444%;
+
+            .feature-wrapper>[class*="col-"] {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
         }
     }
 }
@@ -257,15 +377,21 @@
 
 @media (min-width:1200px) {
     .features-layout3 {
-        .feature-wrapper {
-            overflow: hidden;
-            margin-top: -50px;
-            border-radius: 15px;
-            box-shadow: 0px 5px 83px 0px rgba(9, 29, 62, 0.08);
+        // Equal height: features box and highlight box stretch to fill their columns
+        .container>.row>[class*="col-"] {
+            display: flex;
+            flex-direction: column;
+        }
 
-            >[class*="col-"]:not(:last-of-type) {
-                border-right: 2px solid #e6e8eb;
-            }
+        .feature-wrapper,
+        .feature-item-custom {
+            flex: 1 0 auto;
+        }
+
+        // Overlap the hero
+        .feature-wrapper {
+            margin-top: -50px;
+            margin-bottom: 0;
         }
 
         .feature-item {

@@ -74,6 +74,68 @@
         font-size: 65px;
         color: $color-primary;
     }
+
+    .about__text {
+        padding-bottom: 40px;
+    }
+
+    // Editor (WYSIWYG) content: style plain tags so no classes are needed in the editor
+    .about__editor {
+        h2 {
+            font-size: 160px;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 16px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 30px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        // "Small" from the editor Formats dropdown (e.g. the experience stat text)
+        small {
+            font-size: $body-font-size;
+            line-height: 1.75;
+        }
+
+        strong,
+        b {
+            font-weight: 700;
+            color: $color-secondary;
+        }
+    }
+
+    // Video without an image: dark panel with the play button centred
+    .video-banner--no-image {
+        min-height: 400px;
+        background-color: $color-secondary;
+
+        .video__btn {
+            top: 50%;
+            left: 50%;
+            bottom: auto;
+            transform: translate(-50%, -50%);
+        }
+    }
+}
+
+@media (max-width:767px) {
+    .about-layout3 .about__editor h2 {
+        font-size: 90px;
+    }
+
+    .about-layout3 .video-banner--no-image {
+        min-height: 250px;
+    }
 }
 
 .about-layout5 {
@@ -315,6 +377,18 @@
         .about__text,
         .video-banner-layout2 {
             margin-left: 40px;
+        }
+
+        // First column lines up with the heading and sits a little lower
+        .about__columns>[class*="col-"]:first-child {
+            >.about__text,
+            >.video-banner-layout2 {
+                margin-left: 0;
+            }
+
+            >.about__text {
+                margin-top: 80px;
+            }
         }
 
         .video-banner-layout2 {
