@@ -238,6 +238,24 @@ $(function () {
     });
 
     /*==========   Slick Carousel ==========*/
+    // Show dots only when there are more slides than fit on screen (re-checked on every resize/breakpoint)
+    $('.slick-carousel').on('init setPosition', function (event, slick) {
+        if (slick.$dots) {
+            slick.$dots.toggle(slick.slideCount > slick.options.slidesToShow);
+        }
+    });
+    // Infinite loop: wrapping past the last slide animates onto Slick's cloned slides, which only get .slick-active after the move.
+    // Flag every copy (real + cloned) of the incoming slides so carousels that hide inactive slides don't flash blank.
+    $('.slick-carousel').on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+        if (!slick.options.infinite) return;
+        var count = slick.slideCount;
+        slick.$slideTrack.children('.slick-slide').each(function () {
+            var index = ((parseInt($(this).attr('data-slick-index'), 10) % count) + count) % count;
+            $(this).toggleClass('slick-incoming', (index - nextSlide + count) % count < slick.options.slidesToShow);
+        });
+    }).on('afterChange', function (event, slick) {
+        slick.$slideTrack.children('.slick-incoming').removeClass('slick-incoming');
+    });
     $('.slick-carousel').slick();
 
     $('.slider-with-navs').slick({

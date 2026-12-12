@@ -102,6 +102,33 @@
             @include prefix(transform, scaleX(0), webkit moz ms o);
         }
 
+        // Same 60px box for every Icon Picker source: theme icon font, Dashicon, inline SVG or image
+        .service__icon {
+            color: $color-primary;
+            font-size: 60px;
+            margin-bottom: 20px;
+
+            i {
+                display: block;
+            }
+
+            svg,
+            img,
+            .dashicons {
+                display: block;
+                width: 60px;
+                height: 60px;
+            }
+
+            img {
+                object-fit: contain;
+            }
+
+            .dashicons {
+                font-size: 60px;
+            }
+        }
+
         .service__title {
             font-size: 23px;
             margin-bottom: 16px;
@@ -158,16 +185,49 @@
         overflow: visible;
     }
 
+    // Equal height cards: the track stretches every slide to the tallest one, each level below fills it
+    .slick-track {
+        display: flex;
+    }
+
+    .service-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        .service__content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        // Keep the button pinned to the bottom of the card
+        .btn {
+            margin-top: auto;
+            align-self: flex-start;
+        }
+    }
+
     .slick-slide {
+        height: auto;
+        display: flex;
+        flex-direction: column;
         margin: 15px;
         @include prefix(transition, all 0.3s ease, webkit moz ms o);
+
+        // Slick's row wrapper
+        > div {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
 
         &.slick-active {
             opacity: 1;
             visibility: visible;
         }
 
-        &:not(.slick-active) {
+        &:not(.slick-active):not(.slick-incoming) {
             opacity: 0;
             visibility: hidden;
         }

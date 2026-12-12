@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
+  <title id="title">Orthopedic and Sports Medicine</title>
+  <!-- Bone -->
+  <path transform="translate(32 32) rotate(45)" d="M-13.2 -3.6H13.2A4.8 4.8 0 1 1 20.3 0A4.8 4.8 0 1 1 13.2 3.6H-13.2A4.8 4.8 0 1 1 -20.3 0A4.8 4.8 0 1 1 -13.2 -3.6Z"/>
+  <!-- Sports ball -->
+  <circle cx="49" cy="15" r="10"/>
+  <path d="M49 5V25M39 15H59M42 8Q47 15 42 22M56 8Q51 15 56 22"/>
+  <!-- Medical cross -->
+  <path d="M15 43V55M9 49H21"/>
+</svg>

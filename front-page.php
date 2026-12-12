@@ -235,10 +235,83 @@ get_header(); ?>
         endif;
     ?>
 
+    <?php 
+        $showhide_specialities = get_field('showhide_specialities');
+        if($showhide_specialities) :
+        ?>
+        <section class="services-layout2 services-carousel bg-overlay bg-overlay-primary pt-130">
+            <div class="bg-img"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/bg/specialises-bg.webp'); ?>" alt="background"></div>
+            <div class="container">
+                <?php 
+                    $specialities_heading = get_field('specialities_heading');
+                    $specialities_description = get_field('specialities_description');
+                    
+                    if($specialities_heading || $specialities_description) :
+                ?>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-6">
+                        <div class="heading-layout1 heading-light mb-60">
+                            <?php
+                                if($specialities_heading) :
+                                    echo '<h3 class="heading__title">'.wp_kses_post($specialities_heading).'</h3>';
+                                endif;
 
+                                if($specialities_description) :
+                                    echo '<p class="heading__desc">'.wp_kses_post($specialities_description).'</p>';
+                                endif;
+                            ?>
+                        </div>
+                    </div>
+                </div>
+                <?php endif; ?>
 
+                <div class="row">
+                    <div class="col-12">
+                        <div class="carousel-container">
+                            <div class="slick-carousel carousel-arrows-light carousel-dots-light" data-slick='{"slidesToShow": 3, "slidesToScroll": 1, "autoplay": false, "infinite": true, "arrows": true, "dots": false, "responsive": [ {"breakpoint": 992, "settings": {"slidesToShow": 2}}, {"breakpoint": 767, "settings": {"slidesToShow": 1}}, {"breakpoint": 480, "settings": {"slidesToShow": 1}}]}'>
+                                <?php
+                                    $specialties = new WP_Query(array(
+                                        'post_type'      => 'specialty',
+                                        'post_status'    => 'publish',
+                                        'posts_per_page' => -1,
+                                        'orderby'        => array('menu_order' => 'ASC', 'date' => 'ASC'),
+                                        'no_found_rows'  => true,
+                                    ));
 
-
+                                    while ($specialties->have_posts()) : $specialties->the_post();
+                                        $icon = spwellfort_icon_html(get_field('icon'));
+                                        $short_description = get_field('short_description');
+                                ?>
+                                    <div class="service-item">
+                                        <div class="service__content">
+                                            <?php
+                                                if($icon) :
+                                                    echo '<div class="service__icon">'.$icon.'</div>';
+                                                endif;
+                                            ?>
+                                            <h4 class="service__title"><?php the_title(); ?></h4>
+                                            <?php
+                                                if($short_description) :
+                                                    echo '<p class="service__desc">'.nl2br(esc_html($short_description)).'</p>';
+                                                endif;
+                                            ?>
+                                            <a href="<?php the_permalink(); ?>" class="btn btn__secondary btn__outlined btn__rounded">
+                                                <span><?php esc_html_e('Know More', 'spwellfort'); ?></span>
+                                                <i class="icon-arrow-right"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                <?php
+                                    endwhile;
+                                    wp_reset_postdata();
+                                ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
 
 
 
