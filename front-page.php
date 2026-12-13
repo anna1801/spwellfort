@@ -101,7 +101,7 @@ get_header(); ?>
                         <?php endif; ?>
                             <?php while (have_rows('features')) : the_row(); ?>
                                 <?php
-                                    $icon = get_sub_field('icon');
+                                    $icon = spwellfort_icon_html(get_sub_field('icon'));
                                     $label = get_sub_field('label');
                                 ?>
                                 <div class="<?php echo $features_carousel ? 'feature-slide' : 'col-sm-12 col-md-4'; ?>">
@@ -109,7 +109,7 @@ get_header(); ?>
                                         <div class="feature__content">
                                             <?php 
                                                 if($icon) :
-                                                    echo '<div class="feature__icon"> <i class="'.esc_attr($icon).'"></i> </div>';
+                                                    echo '<div class="feature__icon">'.$icon.'</div>';
                                                 endif;
                                                 if($label) :
                                                     echo '<h4 class="feature__title">'.wp_kses_post($label).'</h4>';
@@ -197,8 +197,9 @@ get_header(); ?>
                                         // Content column: optional icon + editor content (h2, h3, p and bold p are styled in _about.scss)
                                         if($column['acf_fc_layout'] == 'content') :
                                             echo '<div class="about__text">';
-                                                if($column['icon']) :
-                                                    echo '<div class="text__icon"><i class="'.esc_attr($column['icon']).'"></i></div>';
+                                                $icon = spwellfort_icon_html($column['icon']);
+                                                if($icon) :
+                                                    echo '<div class="text__icon">'.$icon.'</div>';
                                                 endif;
 
                                                 if($column['content']) :

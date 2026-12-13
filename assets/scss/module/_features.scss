@@ -190,11 +190,34 @@
         background-color: $color-white;
         box-shadow: 0px 5px 83px 0px rgba(9, 29, 62, 0.08);
 
+        // Content centred vertically when the box stretches taller than it
         .feature-item {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             height: 100%;
             margin: 0;
             border-radius: 0;
             box-shadow: none;
+        }
+
+        // Same 1em box for every Icon Picker source: theme icon font, Dashicon, inline SVG or image
+        .feature__icon {
+            svg,
+            img,
+            .dashicons {
+                display: block;
+                width: 1em;
+                height: 1em;
+            }
+
+            img {
+                object-fit: contain;
+            }
+
+            .dashicons {
+                font-size: 1em;
+            }
         }
 
         // Carousel (more than 3 items): equal height slides, divider on the left of every slide,

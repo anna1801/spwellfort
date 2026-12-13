@@ -129,7 +129,37 @@ function spwellfort_icon_picker_theme_icons() {
 add_filter( 'acf/fields/icon_picker/theme_icons/icons', 'spwellfort_icon_picker_theme_icons' );
 
 /**
- * Admin styles for the ACF Icon Picker: icomoon font for the "Theme Icons" tab + Media Library preview tweak
+ * Icon Picker values saved before a field was switched to an Icon Picker are plain strings (e.g. "icon-heart" or ""),
+ * which crash ACF's render_field(). Convert them to the Icon Picker's array( type, value ) format
+ */
+function spwellfort_icon_picker_legacy_value( $value ) {
+    if ( is_array( $value ) || ( ! is_string( $value ) && ! is_numeric( $value ) ) ) {
+        return $value;
+    }
+
+    $value = trim( (string) $value );
+
+    if ( $value === '' ) {
+        return array( 'type' => '', 'value' => '' );
+    }
+
+    if ( strpos( $value, 'dashicons-' ) === 0 ) {
+        $type = 'dashicons';
+    } elseif ( strpos( $value, 'icon-' ) === 0 ) {
+        $type = 'theme_icons';
+    } elseif ( is_numeric( $value ) ) {
+        $type = 'media_library';
+    } else {
+        $type = 'url';
+    }
+
+    return array( 'type' => $type, 'value' => $value );
+}
+add_filter( 'acf/load_value/type=icon_picker', 'spwellfort_icon_picker_legacy_value' );
+
+/**
+ * Admin assets for the ACF Icon Picker: icomoon font for the "Theme Icons" tab, Media Library preview tweak
+ * and a "Remove icon" button
  */
 function spwellfort_icon_picker_admin_styles() {
     $font = get_template_directory_uri() . '/assets/fonts/icomoon';
@@ -146,7 +176,12 @@ function spwellfort_icon_picker_admin_styles() {
 
     wp_register_style( 'spwellfort-acf-icons', false, array(), '1.0' );
     wp_enqueue_style( 'spwellfort-acf-icons' );
+    // "Remove icon" button below the picker
+    $css .= '.acf-icon-picker .spwf-icon-remove{margin-top:8px}';
+
     wp_add_inline_style( 'spwellfort-acf-icons', $css );
+
+    wp_enqueue_script( 'spwellfort-acf-icon-picker-remove', get_template_directory_uri() . '/assets/js/acf-icon-picker-remove.js', array( 'acf-input' ), '1.0', true );
 }
 add_action( 'acf/input/admin_enqueue_scripts', 'spwellfort_icon_picker_admin_styles' );
 

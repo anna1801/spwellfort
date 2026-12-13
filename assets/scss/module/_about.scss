@@ -70,9 +70,26 @@
         font-size: 16px;
     }
 
+    // Same 65px box for every Icon Picker source: theme icon font, Dashicon, inline SVG or image
     .text__icon {
         font-size: 65px;
         color: $color-primary;
+
+        svg,
+        img,
+        .dashicons {
+            display: block;
+            width: 65px;
+            height: 65px;
+        }
+
+        img {
+            object-fit: contain;
+        }
+
+        .dashicons {
+            font-size: 65px;
+        }
     }
 
     .about__text {

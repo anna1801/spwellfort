@@ -3849,10 +3849,26 @@ body.sidebar-open {
   box-shadow: 0px 5px 83px 0px rgba(9, 29, 62, 0.08);
 }
 .features-layout3 .feature-wrapper .feature-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   height: 100%;
   margin: 0;
   border-radius: 0;
   box-shadow: none;
+}
+.features-layout3 .feature-wrapper .feature__icon svg,
+.features-layout3 .feature-wrapper .feature__icon img,
+.features-layout3 .feature-wrapper .feature__icon .dashicons {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+.features-layout3 .feature-wrapper .feature__icon img {
+  object-fit: contain;
+}
+.features-layout3 .feature-wrapper .feature__icon .dashicons {
+  font-size: 1em;
 }
 .features-layout3 .feature-wrapper.feature-carousel .slick-list {
   margin-left: -2px;
@@ -5919,6 +5935,20 @@ textarea.form-control {
 .about-layout3 .text__icon {
   font-size: 65px;
   color: #ea5a91;
+}
+.about-layout3 .text__icon svg,
+.about-layout3 .text__icon img,
+.about-layout3 .text__icon .dashicons {
+  display: block;
+  width: 65px;
+  height: 65px;
+}
+.about-layout3 .text__icon img {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.about-layout3 .text__icon .dashicons {
+  font-size: 65px;
 }
 .about-layout3 .about__text {
   padding-bottom: 40px;
