@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f8fc"/><stop offset="1" stop-color="#dde3f1"/></linearGradient>
+    <linearGradient id="plat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".5" stop-color="#c3cbdc"/><stop offset="1" stop-color="#8f9ab3"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2b3a5c" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <g fill="#5b6b8c" opacity=".3"><circle cx="40" cy="40" r="3"/><circle cx="60" cy="40" r="3"/><circle cx="80" cy="40" r="3"/><circle cx="40" cy="60" r="3"/><circle cx="60" cy="60" r="3"/><circle cx="80" cy="60" r="3"/><circle cx="40" cy="80" r="3"/><circle cx="60" cy="80" r="3"/><circle cx="80" cy="80" r="3"/></g>
+  <path d="M352 40h18M361 31v18M90 330h14M97 323v14" stroke="#5b6b8c" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  <circle cx="220" cy="270" r="165" fill="#c6cfe4" opacity=".6"/>
+  <circle cx="220" cy="270" r="122" fill="#a8b4d2" opacity=".45"/>
+
+  <!-- senior woman -->
+  <circle cx="230" cy="122" r="26" fill="#d8d8de"/>
+  <rect x="213" y="222" width="34" height="90" rx="15" fill="#e2ad8a"/>
+  <path d="M116 420c0-86 46-122 114-122s114 36 114 122z" fill="#5b6b8c"/>
+  <path d="M190 300c10 30 26 44 40 44s30-14 40-44z" fill="#e2ad8a"/>
+  <g fill="#fff"><circle cx="198" cy="318" r="4.5"/><circle cx="207" cy="330" r="4.5"/><circle cx="218" cy="338" r="4.5"/><circle cx="230" cy="341" r="4.5"/><circle cx="242" cy="338" r="4.5"/><circle cx="253" cy="330" r="4.5"/><circle cx="262" cy="318" r="4.5"/></g>
+  <path d="M180 312l26 108M280 312l-26 108" stroke="#47557a" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="230" cy="188" rx="46" ry="53" fill="#f0c2a2"/>
+  <path d="M183 192c-6-40 14-64 47-64s53 24 47 64c-4-18-14-30-26-36-14 8-34 10-50 4-8 8-14 18-18 32z" fill="#d8d8de"/>
+  <circle cx="212" cy="196" r="14" fill="#fff" fill-opacity=".35" stroke="#47557a" stroke-width="3.5"/>
+  <circle cx="248" cy="196" r="14" fill="#fff" fill-opacity=".35" stroke="#47557a" stroke-width="3.5"/>
+  <path d="M226 196h8" stroke="#47557a" stroke-width="3.5"/>
+  <circle cx="212" cy="197" r="4" fill="#3a2a2a"/><circle cx="248" cy="197" r="4" fill="#3a2a2a"/>
+  <circle cx="200" cy="216" r="7" fill="#f28aa8" opacity=".4"/><circle cx="260" cy="216" r="7" fill="#f28aa8" opacity=".4"/>
+  <path d="M219 220q11 9 22 0" fill="none" stroke="#a24a5c" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- platinum medal -->
+  <g filter="url(#sh)"><rect x="392" y="44" width="200" height="150" rx="20" fill="#fff"/></g>
+  <path d="M472 64l-16 50 20-6 10 16 12-46zM512 64l16 50-20-6-10 16-12-46z" fill="#079fb7"/>
+  <circle cx="492" cy="126" r="40" fill="url(#plat)"/>
+  <circle cx="492" cy="126" r="30" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+  <path d="M0-16L4.7-6.5 15.2-4.9 7.6 2.5 9.4 13 0 8-9.4 13-7.6 2.5-15.2-4.9-4.7-6.5z" transform="translate(492 127)" fill="#fff"/>
+  <path d="M0-16L4.7-6.5 15.2-4.9 7.6 2.5 9.4 13 0 8-9.4 13-7.6 2.5-15.2-4.9-4.7-6.5z" transform="translate(492 127)" fill="none" stroke="#8f9ab3" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- medication review: capsule -->
+  <g filter="url(#sh)"><circle cx="560" cy="262" r="40" fill="#fff"/></g>
+  <g transform="translate(560 262) rotate(-40)">
+    <path d="M0-11h-17a11 11 0 0 0 0 22H0z" fill="#ea5a91"/>
+    <path d="M0-11h17a11 11 0 0 1 0 22H0z" fill="#dfe5f1"/>
+    <rect x="-28" y="-11" width="56" height="22" rx="11" fill="none" stroke="#5b6b8c" stroke-width="2"/>
+  </g>
+
+  <!-- DEXA bone scan -->
+  <g filter="url(#sh)"><rect x="372" y="282" width="150" height="110" rx="18" fill="#fff"/></g>
+  <rect x="384" y="294" width="126" height="86" rx="10" fill="#1d2f4a"/>
+  <g transform="translate(447 337) rotate(-25)" fill="#e8f1fa">
+    <rect x="-30" y="-6" width="60" height="12" rx="4"/>
+    <circle cx="-32" cy="-7" r="8.5"/><circle cx="-32" cy="7" r="8.5"/>
+    <circle cx="32" cy="-7" r="8.5"/><circle cx="32" cy="7" r="8.5"/>
+  </g>
+  <path d="M392 302h14M392 302v14M502 372h-14M502 372v-14" stroke="#3ee0c3" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

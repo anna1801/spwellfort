@@ -131,9 +131,14 @@ add_filter( 'acf/fields/icon_picker/theme_icons/icons', 'spwellfort_icon_picker_
 /**
  * Icon Picker values saved before a field was switched to an Icon Picker are plain strings (e.g. "icon-heart" or ""),
  * which crash ACF's render_field(). Convert them to the Icon Picker's array( type, value ) format
+ * Arrays missing a key are completed too, since render_field() reads both keys directly
  */
 function spwellfort_icon_picker_legacy_value( $value ) {
-    if ( is_array( $value ) || ( ! is_string( $value ) && ! is_numeric( $value ) ) ) {
+    if ( is_array( $value ) ) {
+        return array_merge( array( 'type' => '', 'value' => '' ), $value );
+    }
+
+    if ( ! is_string( $value ) && ! is_numeric( $value ) ) {
         return $value;
     }
 
@@ -158,8 +163,8 @@ function spwellfort_icon_picker_legacy_value( $value ) {
 add_filter( 'acf/load_value/type=icon_picker', 'spwellfort_icon_picker_legacy_value' );
 
 /**
- * Admin assets for the ACF Icon Picker: icomoon font for the "Theme Icons" tab, Media Library preview tweak
- * and a "Remove icon" button
+ * Admin assets for the ACF Icon Picker: icomoon font for the "Theme Icons" tab, Media Library preview tweak,
+ * per-field picker fixes and a "Remove icon" button
  */
 function spwellfort_icon_picker_admin_styles() {
     $font = get_template_directory_uri() . '/assets/fonts/icomoon';
@@ -174,25 +179,42 @@ function spwellfort_icon_picker_admin_styles() {
     // Media Library preview: white background instead of ACF's dark one, so dark SVG icons stay visible
     $css .= '.acf-field-icon-picker .acf-icon-picker .acf-icon-picker-media-library .acf-icon-picker-media-library-preview-img{background-color:#fff}';
 
-    wp_register_style( 'spwellfort-acf-icons', false, array(), '1.0' );
-    wp_enqueue_style( 'spwellfort-acf-icons' );
     // "Remove icon" button below the picker
     $css .= '.acf-icon-picker .spwf-icon-remove{margin-top:8px}';
 
+    wp_register_style( 'spwellfort-acf-icons', false, array(), '1.0' );
+    wp_enqueue_style( 'spwellfort-acf-icons' );
     wp_add_inline_style( 'spwellfort-acf-icons', $css );
 
-    wp_enqueue_script( 'spwellfort-acf-icon-picker-remove', get_template_directory_uri() . '/assets/js/acf-icon-picker-remove.js', array( 'acf-input' ), '1.0', true );
+    // Scopes the picker to its own field (ACF re-rendered every picker on any tab click) and adds the "Remove icon" button
+    wp_enqueue_script( 'spwellfort-acf-icon-picker', get_template_directory_uri() . '/assets/js/acf-icon-picker.js', array( 'acf-input' ), '1.3', true );
 }
 add_action( 'acf/input/admin_enqueue_scripts', 'spwellfort_icon_picker_admin_styles' );
 
 /**
- * Markup for an ACF Icon Picker value (return format: string)
+ * Markup for an ACF Icon Picker value (any return format: string, array or attachment ID)
  * Dashicons / theme icon class => icon element, SVG from the Media Library => inline SVG (follows currentColor), other URL => <img>
  */
 function spwellfort_icon_html( $icon ) {
+    // Return format "array": array( type, value ), value is the attachment array for Media Library icons
+    if ( is_array( $icon ) ) {
+        $icon = isset( $icon['value'] ) ? $icon['value'] : '';
+
+        if ( is_array( $icon ) ) {
+            $icon = isset( $icon['url'] ) ? $icon['url'] : '';
+        }
+    }
+
+    // Media Library attachment ID
+    if ( is_numeric( $icon ) ) {
+        $icon = wp_get_attachment_url( (int) $icon );
+    }
+
     if ( ! $icon || ! is_string( $icon ) ) {
         return '';
     }
+
+    $icon = trim( $icon );
 
     if ( strpos( $icon, 'dashicons-' ) === 0 ) {
         return '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span>';
@@ -202,16 +224,18 @@ function spwellfort_icon_html( $icon ) {
         return '<i class="' . esc_attr( $icon ) . '"></i>';
     }
 
-    if ( strtolower( pathinfo( wp_parse_url( $icon, PHP_URL_PATH ), PATHINFO_EXTENSION ) ) === 'svg' ) {
+    $path = (string) wp_parse_url( $icon, PHP_URL_PATH );
+
+    if ( strtolower( pathinfo( $path, PATHINFO_EXTENSION ) ) === 'svg' ) {
         $attachment_id = attachment_url_to_postid( $icon );
         $file          = $attachment_id ? get_attached_file( $attachment_id ) : '';
+        $svg           = $file && is_readable( $file ) ? file_get_contents( $file ) : '';
 
-        if ( $file && file_exists( $file ) ) {
-            return preg_replace( '/^.*?(?=<svg)/s', '', file_get_contents( $file ) );
+        // Strip the XML prolog / comments before <svg>; files without an <svg> element fall back to <img>
+        if ( $svg && preg_match( '/<svg\b.*<\/svg>/is', $svg, $match ) ) {
+            return $match[0];
         }
     }
 
     return '<img src="' . esc_url( $icon ) . '" alt="" aria-hidden="true">';
 }
-
-?>

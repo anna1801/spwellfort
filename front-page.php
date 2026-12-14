@@ -734,6 +734,112 @@ get_header(); ?>
         </section>
     <?php endif; ?>
 
+    <!-- Insurance Logos -->
+    <?php
+        $insurance_logos = get_field('insurance_logos');
+        if($insurance_logos) :
+            // Slower scroll for longer lists so every logo moves at the same speed
+            $marquee_duration = max(20, count($insurance_logos) * 4);
+    ?>
+        <section class="swf-insurance-section" id="insurance" aria-label="<?php esc_attr_e('Insurance partners', 'spwellfort'); ?>">
+            <div class="swf-insurance-marquee" style="--swf-marquee-duration: <?php echo esc_attr($marquee_duration); ?>s;">
+                <?php
+                    // Two identical groups scroll side by side for a seamless loop, the copy is hidden from screen readers
+                    for($copy = 0; $copy < 2; $copy++) :
+                        echo '<ul class="swf-insurance-marquee__group"'.($copy ? ' aria-hidden="true"' : '').'>';
+                            foreach($insurance_logos as $logo) :
+                                echo '<li>'.wp_get_attachment_image($logo['ID'], 'medium', false, array(
+                                        'alt' => $copy ? '' : ($logo['alt'] ?: $logo['title']),
+                                        'loading' => 'lazy',
+                                    )).'</li>';
+                            endforeach;
+                        echo '</ul>';
+                    endfor;
+                ?>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <!-- Health Packages -->
+    <?php 
+        $health_packages_showhide = get_field('health_packages_showhide');
+        if($health_packages_showhide) :
+    ?>
+        <section class="swf-packages-intro" id="health-packages">
+            <div class="swf-packages-container">
+                <div class="swf-packages-intro__grid">
+
+                    <div class="swf-packages-intro__content">
+                        <?php 
+                            $health_packages_subtitle = get_field('health_packages_subtitle');
+                            $health_packages_heading = get_field('health_packages_heading');
+                            $health_packages_description = get_field('health_packages_description');
+
+                            if($health_packages_subtitle) :
+                                echo '<span class="swf-doctors-eyebrow swf-homecare-eyebrow"><span></span>'.esc_html($health_packages_subtitle).'</span>';
+                            endif;
+
+                            if($health_packages_heading) :
+                                echo '<h2>'.esc_html($health_packages_heading).'</h2>';
+                            endif;
+
+                            if($health_packages_description) :
+                                echo '<p class="swf-packages-intro__desc">'.nl2br(esc_html($health_packages_description)).'</p>';
+                            endif;
+
+                            if (have_rows('health_packages')) : 
+                                echo '<ul class="swf-packages-intro__list">';
+                                    while (have_rows('health_packages')) : the_row();
+                                        $icon = spwellfort_icon_html(get_sub_field('icon'));
+                                        $title = get_sub_field('title');
+                                        $details = get_sub_field('details', false);
+
+                                        if(!$title && !$details) :
+                                            continue;
+                                        endif;
+
+                                        echo '<li>';
+                                            if($icon) :
+                                                echo '<span class="swf-packages-intro__icon">'.$icon.'</span>';
+                                            endif;
+
+                                            echo '<div>';
+                                                if($title) :
+                                                    echo '<h4>'.esc_html($title).'</h4>';
+                                                endif;
+
+                                                if($details) :
+                                                    echo '<p>'.nl2br(esc_html($details)).'</p>';
+                                                endif;
+                                            echo '</div>';
+                                        echo '</li>';
+                                    endwhile;
+                                echo '</ul>';
+                            endif;
+                        
+                            $health_packages_cta = get_field('health_packages_cta');
+                            if($health_packages_cta && $health_packages_cta['url']) :
+                                echo '<a href="'.esc_url($health_packages_cta['url']).'" target="'.esc_attr($health_packages_cta['target'] ?: '_self').'" class="swf-read-more swf-homecare-btn">
+                                        <span>'.esc_html($health_packages_cta['title'] ?: __('View All Packages', 'spwellfort')).'</span>
+                                        <i class="icon-arrow-right" aria-hidden="true"></i>
+                                    </a>';
+                            endif;
+                        ?>
+                    </div>
+                    <?php
+                        $health_packages_image = get_field('health_packages_image');
+                        if($health_packages_image) :
+                            echo '<div class="swf-packages-intro__media">
+                                    <img src="'.esc_url($health_packages_image['url']).'" alt="'.esc_attr($health_packages_image['alt']).'" loading="lazy">
+                                </div>';
+                        endif;
+                    ?>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
+
+
 
 
 
