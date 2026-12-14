@@ -570,8 +570,175 @@ get_header(); ?>
         </section>
     <?php endif; ?>
 
+    <!-- Hope & Home Care -->
+    <?php 
+        $hope_showhide = get_field('hope_showhide');
+        if($hope_showhide) :
+    ?>
+        <section class="swf-homecare-section" id="home-care">
+            <div class="swf-homecare-container">
+                <div class="swf-homecare-grid">
+
+                    <div class="swf-homecare-media">
+                        <?php
+                            $hope_featured_image = get_field('hope_featured_image');
+                            $hope_sub_image = get_field('hope_sub_image');
+
+                            if($hope_featured_image) :
+                                echo '<div class="swf-homecare-media__main">
+                                        <img src="'.esc_url($hope_featured_image['url']).'" alt="'.esc_attr($hope_featured_image['alt']).'" loading="lazy">
+                                    </div>';
+                            endif;
+
+                            if($hope_sub_image) :
+                                echo '<div class="swf-homecare-media__sub">
+                                        <img src="'.esc_url($hope_sub_image['url']).'" alt="'.esc_attr($hope_sub_image['alt']).'" loading="lazy">
+                                    </div>';
+                            endif;
+                        ?>
+
+                        <?php
+                            // Badge: dark card with a counter, top left of the image
+                            $hope_badge = get_field('hope_badge');
+                            if ($hope_badge) :
+                                // Number field: 0 is a valid counter, only an empty field is skipped
+                                $counter = $hope_badge['counter'];
+                                $has_counter = $counter !== '' && $counter !== null && $counter !== false;
+                                $content = $hope_badge['content'];
+
+                                if($has_counter || $content) :
+                                    echo '<div class="swf-homecare-badge swf-homecare-badge--top">';
+                                        if($has_counter) :
+                                            echo '<strong class="swf-homecare-badge__number">'.esc_html($counter).'<sup>+</sup></strong>';
+                                        endif;
+
+                                        if($content) :
+                                            echo '<span class="swf-homecare-badge__text">'.nl2br(esc_html($content)).'</span>';
+                                        endif;
+                                    echo '</div>';
+                                endif;
+                            endif;
+
+                            // Label: white pill with an icon, bottom left of the image
+                            $hope_label = get_field('hope_label');
+                            if ($hope_label) :
+                                $icon = spwellfort_icon_html($hope_label['icon']);
+                                $content = $hope_label['content'];
+
+                                if($icon || $content) :
+                                    echo '<div class="swf-homecare-pill swf-homecare-pill--bottom">';
+                                        if($icon) :
+                                            echo '<span class="swf-homecare-pill__icon">'.$icon.'</span>';
+                                        endif;
+
+                                        if($content) :
+                                            echo '<span class="swf-homecare-pill__text">'.esc_html($content).'</span>';
+                                        endif;
+                                    echo '</div>';
+                                endif;
+                            endif;
+                        ?>
+                    </div>
+
+                    <div class="swf-homecare-content">
+                        <?php 
+                            $hope_subtitle = get_field('hope_subtitle');
+                            $hope_heading = get_field('hope_heading');
+                            $hope_description = get_field('hope_description');
+
+                            if($hope_subtitle) :
+                                echo '<span class="swf-doctors-eyebrow swf-homecare-eyebrow"><span></span>'.esc_html($hope_subtitle).'</span>';
+                            endif;
+
+                            if($hope_heading) :
+                                echo '<h2>'.esc_html($hope_heading).'</h2>';
+                            endif;
+
+                            if($hope_description) :
+                                echo '<p class="swf-homecare-desc">'.nl2br(esc_html($hope_description)).'</p>';
+                            endif;
+
+                            if (have_rows('hope_services')) : 
+                                echo '<ul class="swf-homecare-services">';
+                                    while (have_rows('hope_services')) : the_row();
+                                        $icon = spwellfort_icon_html(get_sub_field('icon'));
+                                        $heading = get_sub_field('heading');
+                                        $details = get_sub_field('details', false);
+
+                                        if(!$heading && !$details) :
+                                            continue;
+                                        endif;
+
+                                        echo '<li>';
+                                            if($icon) :
+                                                echo '<span class="swf-homecare-services__icon">'.$icon.'</span>';
+                                            endif;
+
+                                            echo '<div>';
+                                                if($heading) :
+                                                    echo '<h4>'.esc_html($heading).'</h4>';
+                                                endif;
+
+                                                if($details) :
+                                                    echo '<p>'.nl2br(esc_html($details)).'</p>';
+                                                endif;
+                                            echo '</div>';
+                                        echo '</li>';
+                                    endwhile;
+                                echo '</ul>';
+                            endif;
+                        ?>
+
+                        <div class="swf-homecare-actions">
+                            <?php
+                                $hope_cta = get_field('hope_cta');
+                                if($hope_cta && $hope_cta['url']) :
+                                    echo '<a href="'.esc_url($hope_cta['url']).'" target="'.esc_attr($hope_cta['target'] ?: '_self').'" class="swf-read-more swf-homecare-btn">
+                                            <span>'.esc_html($hope_cta['title'] ?: __('Know More', 'spwellfort')).'</span>
+                                            <i class="icon-arrow-right" aria-hidden="true"></i>
+                                        </a>';
+                                endif;
+                            ?>
+                            <?php
+                                $hope_contact = get_field('hope_contact');
+                                $contact_value = $hope_contact['value'] ?? '';
+
+                                if($contact_value) :
+                                    // Mail => mailto: link with an envelope, otherwise tel: link (digits and + only) with a phone
+                                    if($hope_contact['type'] == 'mail') :
+                                        // antispambot() encodes the address so scrapers can't read it
+                                        $contact_email = sanitize_email($contact_value);
+                                        $contact_href = 'mailto:'.antispambot($contact_email);
+                                        $contact_icon = 'fas fa-envelope';
+                                        $contact_text = antispambot($contact_email);
+                                    else :
+                                        $contact_href = 'tel:'.preg_replace('/[^0-9+]/', '', $contact_value);
+                                        $contact_icon = 'fas fa-phone-alt';
+                                        $contact_text = esc_html($contact_value);
+                                    endif;
+
+                                    echo '<a href="'.esc_attr($contact_href).'" class="swf-homecare-call">
+                                            <span class="swf-homecare-call__icon"><i class="'.esc_attr($contact_icon).'" aria-hidden="true"></i></span>
+                                            <span class="swf-homecare-call__text">
+                                                '.($hope_contact['label'] ? '<small>'.esc_html($hope_contact['label']).'</small>' : '').'
+                                                <strong>'.$contact_text.'</strong>
+                                            </span>
+                                        </a>';
+                                endif;
+                            ?>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
 
 
-    
+
+
+
+
+
 
 <?php get_footer(); ?>

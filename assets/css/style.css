@@ -8101,3 +8101,444 @@ textarea.form-control {
     font-size: 24px;
   }
 }
+
+/*----------------------
+    Hope & Home Care
+-----------------------*/
+.swf-homecare-section {
+  position: relative;
+  padding: 100px 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 0% 0%, rgba(37, 170, 225, 0.08), transparent 28%), #fff;
+  font-family: "DM Sans", Arial, sans-serif;
+  color: #103e68;
+}
+.swf-homecare-section *,
+.swf-homecare-section *::before,
+.swf-homecare-section *::after {
+  box-sizing: border-box;
+}
+@media (max-width: 950px) {
+  .swf-homecare-section {
+    padding: 70px 0;
+  }
+}
+@media (max-width: 600px) {
+  .swf-homecare-section {
+    padding: 50px 0;
+  }
+}
+
+.swf-homecare-container {
+  width: min(1250px, 100% - 40px);
+  margin: 0 auto;
+}
+@media (max-width: 600px) {
+  .swf-homecare-container {
+    width: calc(100% - 30px);
+  }
+}
+
+.swf-homecare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 70px;
+}
+@media (max-width: 1100px) {
+  .swf-homecare-grid {
+    gap: 50px;
+  }
+}
+@media (max-width: 991px) {
+  .swf-homecare-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+}
+
+.swf-homecare-media {
+  position: relative;
+  padding: 0 60px 70px 0;
+}
+.swf-homecare-media::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 46%;
+  height: 46%;
+  border-radius: 24px;
+  background: rgba(37, 170, 225, 0.12);
+}
+@media (max-width: 991px) {
+  .swf-homecare-media {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 600px) {
+  .swf-homecare-media {
+    padding: 0 30px 50px 0;
+  }
+  .swf-homecare-media::before {
+    top: -12px;
+    left: -12px;
+  }
+}
+
+.swf-homecare-media__main,
+.swf-homecare-media__sub {
+  overflow: hidden;
+  background: #dceef5;
+}
+.swf-homecare-media__main img,
+.swf-homecare-media__sub img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.swf-homecare-media__main {
+  position: relative;
+  aspect-ratio: 1/1;
+  border-radius: 24px;
+  box-shadow: 0 22px 50px rgba(20, 72, 105, 0.14);
+}
+.swf-homecare-media__main img {
+  object-position: 52% center;
+}
+
+.swf-homecare-media__sub {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  aspect-ratio: 4/3;
+  border: 8px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(20, 72, 105, 0.16);
+}
+.swf-homecare-media__sub img {
+  object-position: 45% center;
+}
+@media (max-width: 600px) {
+  .swf-homecare-media__sub {
+    border-width: 5px;
+    border-radius: 16px;
+  }
+}
+
+.swf-homecare-badge {
+  position: absolute;
+  left: -24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: #103e68;
+  color: #fff;
+  box-shadow: 0 16px 34px rgba(16, 62, 104, 0.28);
+}
+.swf-homecare-badge--top {
+  top: 30px;
+}
+.swf-homecare-badge--bottom {
+  bottom: 100px;
+}
+.swf-homecare-badge__number {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+.swf-homecare-badge__number sup {
+  top: -0.9em;
+  margin-left: 2px;
+  color: #7fd3f0;
+  font-size: 22px;
+}
+.swf-homecare-badge__text {
+  max-width: 240px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+@media (max-width: 991px) {
+  .swf-homecare-badge {
+    left: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .swf-homecare-badge {
+    left: 12px;
+    gap: 9px;
+    padding: 12px 15px;
+    border-radius: 14px;
+  }
+  .swf-homecare-badge--top {
+    top: 16px;
+  }
+  .swf-homecare-badge--bottom {
+    bottom: 66px;
+  }
+  .swf-homecare-badge__number {
+    font-size: 32px;
+  }
+  .swf-homecare-badge__number sup {
+    font-size: 16px;
+  }
+  .swf-homecare-badge__text {
+    max-width: 180px;
+    font-size: 11px;
+  }
+}
+
+.swf-homecare-pill {
+  position: absolute;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 40px;
+  background: #fff;
+  color: #103e68;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 0 12px 28px rgba(20, 72, 105, 0.16);
+}
+.swf-homecare-pill--top {
+  top: 30px;
+}
+.swf-homecare-pill--bottom {
+  bottom: 100px;
+}
+.swf-homecare-pill__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: #079fb7;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+}
+.swf-homecare-pill__icon .dashicons {
+  width: 15px;
+  height: 15px;
+  font-size: 15px;
+}
+.swf-homecare-pill__icon svg,
+.swf-homecare-pill__icon img {
+  display: block;
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .swf-homecare-pill {
+    left: 12px;
+    gap: 8px;
+    padding: 7px 13px;
+    font-size: 11px;
+  }
+  .swf-homecare-pill--top {
+    top: 16px;
+  }
+  .swf-homecare-pill--bottom {
+    bottom: 66px;
+  }
+  .swf-homecare-pill__icon {
+    width: 28px;
+    height: 28px;
+    margin-left: -6px;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .swf-homecare-pill__icon .dashicons {
+    width: 12px;
+    height: 12px;
+    font-size: 12px;
+  }
+  .swf-homecare-pill__icon svg,
+  .swf-homecare-pill__icon img {
+    display: block;
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+  }
+}
+
+.swf-homecare-content h2 {
+  margin: 0 0 18px;
+  color: #103e68;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+@media (max-width: 600px) {
+  .swf-homecare-content h2 {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+  }
+}
+
+.swf-homecare-eyebrow {
+  justify-content: flex-start;
+}
+
+.swf-homecare-desc {
+  margin: 0 0 30px;
+  color: #526f89;
+  font-size: 16px;
+  line-height: 1.85;
+}
+@media (max-width: 600px) {
+  .swf-homecare-desc {
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
+
+.swf-homecare-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.swf-homecare-services li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid rgba(37, 170, 225, 0.14);
+  border-radius: 14px;
+  background: #f6fbfe;
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.swf-homecare-services li:hover {
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(20, 72, 105, 0.1);
+  transform: translateY(-3px);
+}
+.swf-homecare-services li:hover .swf-homecare-services__icon {
+  background: #079fb7;
+  color: #fff;
+}
+.swf-homecare-services h4 {
+  margin: 0 0 3px;
+  color: #103e68;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.swf-homecare-services p {
+  margin: 0;
+  color: #526f89;
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 575px) {
+  .swf-homecare-services {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .swf-homecare-services li {
+    padding: 13px 14px;
+  }
+}
+
+.swf-homecare-services__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(7, 159, 183, 0.1);
+  color: #079fb7;
+  font-size: 18px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.swf-homecare-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 34px;
+}
+@media (max-width: 600px) {
+  .swf-homecare-actions {
+    margin-top: 28px;
+  }
+}
+
+.swf-homecare-btn {
+  min-height: 52px;
+  padding: 6px 30px;
+  font-size: 14px;
+}
+
+.swf-homecare-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #103e68;
+}
+.swf-homecare-call small {
+  display: block;
+  margin-bottom: 2px;
+  color: #526f89;
+  font-size: 12px;
+  font-weight: 600;
+}
+.swf-homecare-call strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.swf-homecare-call:hover {
+  color: #103e68;
+}
+.swf-homecare-call:hover .swf-homecare-call__icon {
+  border-color: #079fb7;
+  background: #079fb7;
+  color: #fff;
+}
+
+.swf-homecare-call__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(37, 170, 225, 0.86);
+  border-radius: 50%;
+  color: #079fb7;
+  font-size: 17px;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swf-homecare-services li,
+  .swf-homecare-services__icon,
+  .swf-homecare-call__icon {
+    transition: none;
+  }
+}
