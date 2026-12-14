@@ -317,3 +317,190 @@
         padding: 20px;
     }
 }
+
+/* Departments section (front page): heading on the left; View All and the carousel arrows on the right */
+.services-carousel {
+    .departments-header {
+        margin-bottom: 60px;
+
+        .heading__title {
+            margin-bottom: 15px;
+        }
+
+        .heading__desc {
+            max-width: 720px;
+        }
+    }
+
+    .departments-controls {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 20px;
+    }
+
+    .departments-arrows {
+        display: flex;
+        gap: 10px;
+
+        // Slick arrows moved here with appendArrows: round outlined buttons instead of the floating chevrons
+        .slick-arrow {
+            position: static;
+            width: 50px;
+            height: 50px;
+            line-height: 48px;
+            text-align: center;
+            border: 2px solid rgba($color-white, 0.5);
+            border-radius: 50%;
+            color: $color-white;
+            transform: none;
+
+            &:before {
+                font-size: 18px;
+            }
+
+            &:hover {
+                color: $color-secondary;
+                border-color: $color-white;
+                background-color: $color-white;
+            }
+
+            // Start or end of the carousel (infinite is off)
+            &.slick-disabled {
+                opacity: 0.35;
+                pointer-events: none;
+            }
+        }
+    }
+}
+
+// Departments carousel: the slider is exactly the container width, so the first card starts at the
+// container's left edge and the last one ends at its right edge. Cards outside the active set stay
+// visible and spill to the screen edges on both sides.
+// Each card is a link to its department; on hover/focus it turns navy, blurs and shows "Know More".
+.services-carousel.departments-section {
+    overflow: hidden;
+
+    @media (min-width: 992px) {
+        // Undo the theme's right-side bleed (-170px / -250px) for this carousel
+        .carousel-container {
+            margin-right: 0;
+        }
+
+        // The section's overflow clips the spilled cards at the screen edge
+        .slick-slide:not(.slick-active):not(.slick-incoming) {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    .service-item {
+        display: block;
+        text-decoration: none;
+
+        &:before {
+            background-color: $color-primary !important;
+        }
+
+        // The card is now an <a>: keep the description in body colour instead of the link colour.
+        // Clamped to 4 lines at every screen size (the theme only clamps from 1200px).
+        // Cards are equal height with content aligned to the top.
+        .service__desc {
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 0;
+            color: $color-body;
+        }
+
+        // Hover/focus: card turns navy, content turns white and blurs, "Know More" appears in the centre
+        .service__icon,
+        .service__title,
+        .service__desc {
+            transition: color .4s ease;
+        }
+
+        .service__content {
+            transition: filter .4s ease;
+        }
+
+        .service-item__cta {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 2;
+            margin: 0;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -30%);
+            transition: all .4s ease;
+
+            // The theme's hover fill (.btn:before sweep) is navy, the same as the hovered card: make it pink
+            &:before {
+                background-color: $color-primary;
+            }
+
+            &:hover {
+                color: $color-white;
+            }
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: $color-secondary;
+
+            &:before {
+                transform: scaleX(1);
+            }
+
+            .service__icon,
+            .service__title {
+                color: $color-white;
+            }
+
+            .service__desc {
+                color: rgba($color-white, 0.8);
+            }
+
+            .service__content {
+                filter: blur(4px);
+            }
+
+            .service-item__cta {
+                opacity: 1;
+                visibility: visible;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-white;
+            outline-offset: 3px;
+        }
+
+        // Tablet/phone: the theme pads the card 20px and adds 15px more above the content,
+        // which made the top gap bigger than the others. Use one even padding instead.
+        @media (max-width: 992px) {
+            padding: 30px;
+
+            .service__content {
+                padding: 0;
+            }
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    .services-carousel {
+        .departments-header {
+            margin-bottom: 40px;
+        }
+
+        .departments-controls {
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+    }
+}

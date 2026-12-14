@@ -1,0 +1,235 @@
+@use '../global/vars' as *;
+
+/*----------------------
+    Clinical Excellence
+-----------------------*/
+.swf-clinical-section {
+    padding: 110px 0;
+
+    @media (max-width: 991px) {
+        padding: 70px 0;
+    }
+
+    @media (max-width: 575px) {
+        padding: 50px 0;
+    }
+}
+
+.swf-clinical-header {
+    margin-bottom: 45px;
+
+    .heading__desc {
+        font-size: 16px;
+        margin-top: 20px;
+    }
+}
+
+// Theme .nav-tabs (pink underline) with a light divider underneath
+.swf-clinical-tabs {
+    margin-bottom: 50px;
+    border-bottom: 1px solid #e7ebef;
+
+    .nav__link {
+        padding-bottom: 18px;
+        margin-right: 50px;
+        font-family: $font-heading;
+        font-size: 20px;
+
+        &:after {
+            bottom: -1px;
+        }
+    }
+
+    // One row that scrolls sideways instead of wrapping
+    @media (max-width: 767px) {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-bottom: 35px;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav__link {
+            flex: 0 0 auto;
+            padding-bottom: 12px;
+            margin-right: 22px;
+            font-size: 15px;
+            white-space: nowrap;
+
+            // Scroll container clips anything below it, so keep the underline inside
+            &:after {
+                bottom: 0;
+            }
+        }
+    }
+}
+
+// Desktop: all panes share one grid cell, so the section keeps the tallest pane's height
+// and switching tabs doesn't make the page jump. Bootstrap still toggles .active/.show.
+// Below 992px panes are stacked and differ a lot in height, so Bootstrap's default
+// (only the active pane shown, at its own height) avoids a big empty gap.
+.swf-clinical-panes {
+    @media (min-width: 992px) {
+        display: grid;
+
+        > .tab-pane {
+            display: flex;
+            flex-direction: column;
+            grid-area: 1 / 1;
+            visibility: hidden;
+
+            &.active {
+                visibility: visible;
+            }
+
+            > .row {
+                flex: 1 1 auto;
+            }
+        }
+    }
+}
+
+// Side by side: centre image and text. Stacked: keep content at the top so
+// the spare height of shorter panes goes below it, not above.
+.swf-clinical-pane {
+    align-items: center;
+
+    // align-content too: the stacked columns are wrapped flex lines, which would
+    // otherwise share the spare height and push the text down
+    @media (max-width: 991px) {
+        align-items: flex-start;
+        align-content: flex-start;
+    }
+}
+
+// Icon Picker output in a white round badge.
+// Same box for every source: theme icon font, Dashicon, inline SVG or image
+@mixin swf-clinical-badge($size, $icon-size) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $size;
+    height: $size;
+    border-radius: 50%;
+    font-size: $icon-size;
+    color: $color-primary;
+    background-color: $color-white;
+    box-shadow: 0px 5px 40px 0px rgba(9, 29, 62, 0.12);
+
+    i {
+        display: block;
+        line-height: 1;
+    }
+
+    svg,
+    img,
+    .dashicons {
+        display: block;
+        width: $icon-size;
+        height: $icon-size;
+    }
+
+    img {
+        object-fit: contain;
+    }
+
+    .dashicons {
+        font-size: $icon-size;
+    }
+}
+
+.swf-clinical-media {
+    position: relative;
+    margin-right: 30px;
+
+    .swf-clinical-media__img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1214 / 681;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    // Icon badge over the image corner
+    .swf-clinical-media__badge {
+        @include swf-clinical-badge(120px, 60px);
+        position: absolute;
+        right: -30px;
+        bottom: -30px;
+    }
+
+    // Stacked: 30px gap below the image, plus room for a badge hanging 30px over its edge
+    @media (max-width: 991px) {
+        margin: 0 0 30px;
+
+        &.swf-clinical-media--has-icon {
+            margin-bottom: 60px;
+        }
+
+        .swf-clinical-media__badge {
+            right: 20px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        &.swf-clinical-media--has-icon {
+            margin-bottom: 55px;
+        }
+
+        .swf-clinical-media__badge {
+            @include swf-clinical-badge(90px, 44px);
+            bottom: -25px;
+        }
+    }
+}
+
+.swf-clinical-text {
+    padding-left: 40px;
+
+    // Shown when the row has no featured image
+    .swf-clinical-text__icon {
+        @include swf-clinical-badge(100px, 50px);
+        margin-bottom: 30px;
+    }
+
+    .swf-clinical-text__num {
+        display: block;
+        margin-bottom: 10px;
+        font-family: $font-heading;
+        font-size: 60px;
+        font-weight: 700;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 1px $color-primary;
+    }
+
+    .swf-clinical-text__title {
+        font-size: 30px;
+        margin-bottom: 18px;
+    }
+
+    .swf-clinical-text__desc {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    // No extra space when the description (no CTA) is the last item
+    > :last-child {
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 991px) {
+        padding-left: 0;
+
+        .swf-clinical-text__num {
+            font-size: 44px;
+        }
+
+        .swf-clinical-text__title {
+            font-size: 24px;
+        }
+    }
+}

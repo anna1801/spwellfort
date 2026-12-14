@@ -4,6 +4,7 @@
  */
 get_header(); ?>
 
+    <!-- hero banner -->
     <?php if (have_rows('hero_banner')) : ?>
         <section class="slider hero_slider">
             <div class="slick-carousel m-slides-0" data-slick='{"slidesToShow": 1, "arrows": true, "dots": false, "speed": 700,"fade": true,"cssEase": "linear"}'>
@@ -81,6 +82,7 @@ get_header(); ?>
         </section>
     <?php endif; ?>
 
+    <!-- Features -->
     <section class="features-layout3 py-0">
         <div class="container">
             <div class="row justify-content-center">
@@ -163,6 +165,7 @@ get_header(); ?>
         </div>
     </section>
 
+    <!-- About -->
     <?php
         $subtitle = get_field('about_subtitle');
         $heading = get_field('about_heading');
@@ -236,76 +239,95 @@ get_header(); ?>
         endif;
     ?>
 
-    <?php 
-        $showhide_specialities = get_field('showhide_specialities');
-        if($showhide_specialities) :
-        ?>
-        <section class="services-layout2 services-carousel bg-overlay bg-overlay-primary pt-130">
+    <!-- Department -->
+    <?php
+        $departments = get_field('departments');
+        if($departments) :
+    ?>
+        <section class="services-layout2 services-carousel departments-section bg-overlay bg-overlay-primary pt-130">
             <div class="bg-img"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/bg/specialises-bg.webp'); ?>" alt="background"></div>
             <div class="container">
                 <?php 
-                    $specialities_heading = get_field('specialities_heading');
-                    $specialities_description = get_field('specialities_description');
-                    
-                    if($specialities_heading || $specialities_description) :
+                    $departments_heading = get_field('departments_heading');
+                    $departments_description = get_field('departments_description');
+                    $departments_cta = get_field('departments_cta');
                 ?>
-                <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-6">
-                        <div class="heading-layout1 heading-light mb-60">
-                            <?php
-                                if($specialities_heading) :
-                                    echo '<h3 class="heading__title">'.wp_kses_post($specialities_heading).'</h3>';
-                                endif;
+                <div class="row align-items-end departments-header">
+                    <?php if($departments_heading || $departments_description) : ?>
+                        <div class="col-sm-12 col-md-12 col-lg-8">
+                            <div class="heading-layout1 heading-light">
+                                <?php
+                                    if($departments_heading) :
+                                        echo '<h3 class="heading__title">'.wp_kses_post($departments_heading).'</h3>';
+                                    endif;
 
-                                if($specialities_description) :
-                                    echo '<p class="heading__desc">'.wp_kses_post($specialities_description).'</p>';
+                                    if($departments_description) :
+                                        echo '<p class="heading__desc">'.wp_kses_post($departments_description).'</p>';
+                                    endif;
+                                ?>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                    <div class="col-sm-12 col-md-12 col-lg-4 ml-auto">
+                        <div class="departments-controls">
+                            <?php
+                                if($departments_cta && $departments_cta['url']) :
+                                    echo '<a href="'.esc_url($departments_cta['url']).'" target="'.esc_attr($departments_cta['target'] ?: '_self').'" class="btn btn__white btn__outlined btn__rounded departments-view-all">
+                                            <span>'.esc_html($departments_cta['title'] ?: __('View All', 'spwellfort')).'</span>
+                                            <i class="icon-arrow-right"></i>
+                                        </a>';
                                 endif;
                             ?>
+                            <?php // Slick moves the carousel arrows in here (appendArrows) ?>
+                            <div class="departments-arrows" id="departments-arrows"></div>
                         </div>
                     </div>
                 </div>
-                <?php endif; ?>
 
                 <div class="row">
                     <div class="col-12">
                         <div class="carousel-container">
-                            <div class="slick-carousel carousel-arrows-light carousel-dots-light" data-slick='{"slidesToShow": 3, "slidesToScroll": 1, "autoplay": false, "infinite": true, "arrows": true, "dots": false, "responsive": [ {"breakpoint": 992, "settings": {"slidesToShow": 2}}, {"breakpoint": 767, "settings": {"slidesToShow": 1}}, {"breakpoint": 480, "settings": {"slidesToShow": 1}}]}'>
+                            <div class="slick-carousel carousel-arrows-light carousel-dots-light" data-slick='{"slidesToShow": 3, "slidesToScroll": 1, "autoplay": false, "infinite": false, "arrows": true, "appendArrows": "#departments-arrows", "dots": false, "responsive": [ {"breakpoint": 992, "settings": {"slidesToShow": 2}}, {"breakpoint": 767, "settings": {"slidesToShow": 1}}]}'>
                                 <?php
-                                    $specialties = new WP_Query(array(
-                                        'post_type'      => 'specialty',
-                                        'post_status'    => 'publish',
-                                        'posts_per_page' => -1,
-                                        'orderby'        => array('menu_order' => 'ASC', 'date' => 'ASC'),
-                                        'no_found_rows'  => true,
-                                    ));
+                                    foreach ((array) $departments as $department_id) :
+                                        $department = get_term($department_id, 'department');
+                                        if (!$department || is_wp_error($department)) :
+                                            continue;
+                                        endif;
 
-                                    while ($specialties->have_posts()) : $specialties->the_post();
-                                        $icon = spwellfort_icon_html(get_field('icon'));
-                                        $short_description = get_field('short_description');
+                                        $icon = spwellfort_icon_html(get_field('icon', $department));
+                                        $description = $department->description;
+                                        $department_link = get_term_link($department);
                                 ?>
-                                    <div class="service-item">
+                                    <?php
+                                        // The whole card links to the department page
+                                        $has_link = !is_wp_error($department_link);
+                                        echo $has_link ? '<a href="'.esc_url($department_link).'" class="service-item">' : '<div class="service-item">';
+                                    ?>
                                         <div class="service__content">
                                             <?php
                                                 if($icon) :
                                                     echo '<div class="service__icon">'.$icon.'</div>';
                                                 endif;
                                             ?>
-                                            <h4 class="service__title"><?php the_title(); ?></h4>
+                                            <h4 class="service__title"><?php echo esc_html($department->name); ?></h4>
                                             <?php
-                                                if($short_description) :
-                                                    echo '<p class="service__desc">'.nl2br(esc_html($short_description)).'</p>';
+                                                if($description) :
+                                                    echo '<p class="service__desc">'.nl2br(esc_html($description)).'</p>';
                                                 endif;
                                             ?>
-                                            <a href="<?php the_permalink(); ?>" class="btn btn__secondary btn__outlined btn__rounded">
-                                                <span><?php esc_html_e('Know More', 'spwellfort'); ?></span>
-                                                <i class="icon-arrow-right"></i>
-                                            </a>
                                         </div>
-                                    </div>
-                                <?php
-                                    endwhile;
-                                    wp_reset_postdata();
-                                ?>
+                                        <?php
+                                            // Shown in the centre of the card on hover (the card itself is the link)
+                                            if($has_link) :
+                                                echo '<span class="btn btn__white btn__rounded service-item__cta">
+                                                        <span>'.esc_html__('Know More', 'spwellfort').'</span>
+                                                        <i class="icon-arrow-right"></i>
+                                                    </span>';
+                                            endif;
+                                        ?>
+                                    <?php echo $has_link ? '</a>' : '</div>'; ?>
+                                <?php endforeach; ?>
                             </div>
                         </div>
                     </div>
@@ -313,8 +335,243 @@ get_header(); ?>
             </div>
         </section>
     <?php endif; ?>
+    
+    <!-- clinical excellence -->
+    <?php if (have_rows('specialisations')) : ?>
+        <?php
+            $specialisations_subtitle = get_field('specialisations_subtitle');
+            $specialisations_heading = get_field('specialisations_heading');
+            // Textareas printed with nl2br(esc_html()) are read unformatted: the field's own <br>s would be escaped into visible text
+            $specialisations_description = get_field('specialisations_description', false, false);
+        ?>
+        <section class="swf-clinical-section" id="clinical-excellence">
+            <div class="container">
+                <?php if ($specialisations_subtitle || $specialisations_heading || $specialisations_description) : ?>
+                    <div class="row align-items-end swf-clinical-header">
+                        <div class="col-sm-12 col-md-12 col-lg-6">
+                            <div class="heading-layout2">
+                                <?php
+                                    if($specialisations_subtitle) :
+                                        echo '<h2 class="heading__subtitle color-primary">'.wp_kses_post($specialisations_subtitle).'</h2>';
+                                    endif;
+
+                                    if($specialisations_heading) :
+                                        echo '<h3 class="heading__title mb-0">'.wp_kses_post($specialisations_heading).'</h3>';
+                                    endif;
+                                ?>
+                            </div>
+                        </div>
+                        <?php if ($specialisations_description) : ?>
+                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                <p class="heading__desc"><?php echo nl2br(esc_html($specialisations_description)); ?></p>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php // Rows without a title are skipped in both loops so every tab keeps its matching pane ?>
+                <nav class="nav nav-tabs swf-clinical-tabs" role="tablist">
+                    <?php $tab_count = 0; ?>
+                    <?php while (have_rows('specialisations')) : the_row(); ?>
+                        <?php
+                            $title = get_sub_field('title');
+                            if($title) :
+                                $tab_count++;
+                                $tab_id = 'clinical-' . get_row_index();
+                                $is_first = $tab_count === 1;
+                                ?>
+                                <a class="nav__link<?php echo $is_first ? ' active' : ''; ?>" id="<?php echo esc_attr($tab_id); ?>-tab" data-toggle="tab" href="#<?php echo esc_attr($tab_id); ?>" role="tab" aria-controls="<?php echo esc_attr($tab_id); ?>" aria-selected="<?php echo $is_first ? 'true' : 'false'; ?>">
+                                    <?php echo esc_html($title); ?>
+                                </a>
+                                <?php
+                            endif;
+                        ?>
+                    <?php endwhile; ?>
+                </nav>
+
+                <div class="tab-content swf-clinical-panes">
+                    <?php $pane_count = 0; ?>
+                    <?php while (have_rows('specialisations')) : the_row(); ?>
+                        <?php
+                            $title = get_sub_field('title');
+                            if($title) :
+                                $pane_count++;
+                                $tab_id = 'clinical-' . get_row_index();
+                                $is_first = $pane_count === 1;
+                                $icon = spwellfort_icon_html(get_sub_field('icon'));
+                                $cta = get_sub_field('cta');
+                                $description = get_sub_field('description', false);
+                                $featured_image = get_sub_field('featured_image');
+                                ?>
+                                <div class="tab-pane fade<?php echo $is_first ? ' show active' : ''; ?>" id="<?php echo esc_attr($tab_id); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr($tab_id); ?>-tab">
+                                    <div class="row swf-clinical-pane">
+                                        <?php if ($featured_image) : ?>
+                                            <div class="col-sm-12 col-md-12 col-lg-6">
+                                                <div class="swf-clinical-media<?php echo $icon ? ' swf-clinical-media--has-icon' : ''; ?>">
+                                                    <?php
+                                                        echo '<img src="'.esc_url($featured_image['url']).'" alt="'.esc_attr($featured_image['alt'] ?: $title).'" class="swf-clinical-media__img">';
+
+                                                        if($icon) :
+                                                            echo '<div class="swf-clinical-media__badge">'.$icon.'</div>';
+                                                        endif;
+                                                    ?>
+                                                </div>
+                                            </div>
+                                        <?php endif; ?>
+                                        <div class="col-sm-12 col-md-12 <?php echo $featured_image ? 'col-lg-6' : 'col-lg-8'; ?>">
+                                            <div class="swf-clinical-text">
+                                                <?php
+                                                    // No image to sit on: show the icon badge above the text instead
+                                                    if(!$featured_image && $icon) :
+                                                        echo '<div class="swf-clinical-text__icon">'.$icon.'</div>';
+                                                    endif;
+                                                ?>
+                                                <span class="swf-clinical-text__num"><?php echo esc_html(sprintf('%02d', $pane_count)); ?></span>
+                                                <h4 class="swf-clinical-text__title"><?php echo esc_html($title); ?></h4>
+                                                <?php
+                                                    if($description) :
+                                                        echo '<p class="swf-clinical-text__desc">'.nl2br(esc_html($description)).'</p>';
+                                                    endif;
+
+                                                    if($cta && $cta['url']) :
+                                                        echo '<a href="'.esc_url($cta['url']).'" target="'.esc_attr($cta['target'] ?: '_self').'" class="btn btn__primary btn__rounded">
+                                                                <span>'.esc_html($cta['title'] ?: __('Know More', 'spwellfort')).'</span>
+                                                                <i class="icon-arrow-right"></i>
+                                                            </a>';
+                                                    endif;
+                                                ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php
+                            endif;
+                        ?>
+                    <?php endwhile; ?>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <!-- Doctors -->
+    <?php
+        $doctors = get_field('doctors');
+
+        if ($doctors) :
+            $doctor_subtitle = get_field('doctor_subtitle');
+            $doctor_heading = get_field('doctor_heading');
+            $doctor_description = get_field('doctor_description', false, false);
+            $doctors_archive = get_post_type_archive_link('doctor');
+    ?>
+        <section class="swf-doctors-section" id="doctors">
+            <div class="swf-doctors-container">
+                <?php if ($doctor_subtitle || $doctor_heading || $doctor_description) : ?>
+                    <div class="swf-doctors-heading">
+                        <?php
+                            if($doctor_subtitle) :
+                                echo '<span class="swf-doctors-eyebrow"><span></span>'.esc_html($doctor_subtitle).'<span></span></span>';
+                            endif;
+
+                            if($doctor_heading) :
+                                echo '<h2>'.esc_html($doctor_heading).'</h2>';
+                            endif;
+
+                            if($doctor_description) :
+                                echo '<p>'.nl2br(esc_html($doctor_description)).'</p>';
+                            endif;
+                        ?>
+                    </div>
+                <?php endif; ?>
+
+                <div class="swf-doctors-grid slick-carousel" id="swfDoctorsGrid" data-slick='{"slidesToShow": 3, "slidesToScroll": 3, "autoplay": false, "infinite": false, "arrows": true, "prevArrow": "#swfDoctorsPrev", "nextArrow": "#swfDoctorsNext", "dots": true, "appendDots": "#swfDoctorsDots", "responsive": [ {"breakpoint": 992, "settings": {"slidesToShow": 2, "slidesToScroll": 2}}, {"breakpoint": 767, "settings": {"slidesToShow": 1, "slidesToScroll": 1}}]}'>
+                    <?php
+                        foreach ($doctors as $post) : setup_postdata($post);
+                            $name = get_the_title();
+                            $qualification = get_field('qualification', false, false);
+                            $departments = get_the_terms(get_the_ID(), 'department');
+                            $departments = ($departments && !is_wp_error($departments)) ? $departments : array();
+                            $department = $departments ? $departments[0] : null;
+                            $department_icon = $department ? spwellfort_icon_html(get_field('icon', $department)) : '';
+                    ?>
+                        <article class="swf-doctor-card">
+                            <div class="swf-doctor-image">
+                                <?php
+                                    if(has_post_thumbnail()) :
+                                        $thumbnail_alt = get_post_meta(get_post_thumbnail_id(), '_wp_attachment_image_alt', true);
+                                        the_post_thumbnail('medium_large', array('alt' => $thumbnail_alt ?: $name, 'loading' => 'lazy'));
+                                    endif;
+
+                                    if($department) :
+                                        echo '<span class="swf-doctor-specialty">'.($department_icon ? '<span class="swf-doctor-specialty__icon">'.$department_icon.'</span>' : '').esc_html($department->name).'</span>';
+                                    endif;
+                                ?>
+                            </div>
+
+                            <div class="swf-doctor-content">
+                                <h3><?php echo esc_html($name); ?></h3>
+                                <?php
+                                    if($departments) :
+                                        echo '<h4>'.esc_html(implode(', ', wp_list_pluck($departments, 'name'))).'</h4>';
+                                    endif;
+                                ?>
+                                <span class="swf-doctor-line"></span>
+                                <?php
+                                    if($qualification) :
+                                        echo '<p>'.nl2br(esc_html($qualification)).'</p>';
+                                    endif;
+                                ?>
+
+                                <div class="swf-doctor-footer">
+                                    <a href="<?php the_permalink(); ?>" class="swf-read-more">
+                                        <span><?php esc_html_e('Read More', 'spwellfort'); ?></span>
+                                        <i class="icon-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                    <?php 
+                                        if (have_rows('social_links')) : 
+                                            echo '<div class="swf-doctor-socials">';
+                                            while (have_rows('social_links')) : the_row();
+                                                $icon = spwellfort_icon_html(get_sub_field('icon'));
+                                                $url = get_sub_field('url');
+                                                if($icon && $url) {
+                                                    echo '<a href="'.esc_url($url).'" target="_blank" rel="noopener">'.$icon.'</a>';
+                                                }
+                                            endwhile;
+                                            echo '</div>';
+                                        endif;
+                                    ?>
+                                </div>
+                            </div>
+                        </article>
+                    <?php
+                        endforeach;
+                        wp_reset_postdata();
+                    ?>
+                </div>
+
+                <div class="swf-doctors-controls">
+                    <button type="button" id="swfDoctorsPrev" aria-label="<?php esc_attr_e('Previous doctors', 'spwellfort'); ?>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+                    </button>
+                    <div class="swf-doctors-dots" id="swfDoctorsDots"></div>
+                    <button type="button" id="swfDoctorsNext" aria-label="<?php esc_attr_e('Next doctors', 'spwellfort'); ?>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+                    </button>
+                </div>
+
+                <?php if ($doctors_archive) : ?>
+                    <div class="swf-doctors-all">
+                        <a href="<?php echo esc_url($doctors_archive); ?>">
+                            <span><?php esc_html_e('View All Doctors', 'spwellfort'); ?></span>
+                            <i class="icon-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </section>
+    <?php endif; ?>
 
 
 
+    
 
 <?php get_footer(); ?>
