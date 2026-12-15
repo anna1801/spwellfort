@@ -1992,6 +1992,13 @@ input[type=radio] {
 .social-icons li a:hover {
   background-color: #ea5a91;
 }
+.social-icons li a .dashicons {
+  width: auto;
+  height: auto;
+  font-size: 14px;
+  line-height: inherit;
+  vertical-align: top;
+}
 .social-icons li:last-of-type {
   margin-right: 0;
 }
@@ -3176,6 +3183,17 @@ body.sidebar-open {
   text-transform: capitalize;
   margin-bottom: 30px;
 }
+.footer .footer-widget-about img {
+  width: auto;
+  max-height: 70px;
+}
+.footer .footer-widget-about__text {
+  line-height: 1.75;
+  margin-bottom: 15px;
+}
+.footer .footer-widget-about__text p:last-child {
+  margin-bottom: 0;
+}
 .footer .contact-list li {
   line-height: 26px;
   margin-bottom: 0;
@@ -3208,6 +3226,22 @@ body.sidebar-open {
   width: 3px;
   background-color: #ea5a91;
 }
+.footer .footer-widget-contact__actions {
+  flex-wrap: wrap;
+  row-gap: 15px;
+}
+.footer .footer-widget-contact__actions .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.footer .footer-widget-contact__actions .social-icons {
+  flex: 0 0 auto;
+  max-width: 100%;
+  gap: 10px;
+}
+.footer .footer-widget-contact__actions .social-icons li {
+  margin-right: 0;
+}
 .footer .footer-widget-nav li a {
   display: block;
   position: relative;
@@ -3232,6 +3266,20 @@ body.sidebar-open {
 }
 .footer .phone__number {
   margin: 20px 0;
+}
+.footer .contact-list .phone__number {
+  margin: 20px 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.footer .contact-list .phone__number:hover {
+  color: #3851a2 !important;
+}
+.footer .contact-list .phone__number a {
+  color: inherit;
+}
+.footer .contact-list .phone__number a:hover {
+  color: #ea5a91;
 }
 
 .phone__number {
@@ -3312,6 +3360,10 @@ body.sidebar-open {
   }
   .footer .phone__number {
     margin: 10px 0;
+  }
+  .footer .contact-list .phone__number {
+    margin: 10px 0;
+    font-size: 18px;
   }
 }
 /* Mobile Phones */

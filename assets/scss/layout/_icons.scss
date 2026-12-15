@@ -33,6 +33,14 @@
             &:hover {
                 background-color: $color-primary;
             }
+
+            .dashicons {
+                width: auto;
+                height: auto;
+                font-size: 14px;
+                line-height: inherit;
+                vertical-align: top;
+            }
         }
 
         &:last-of-type {

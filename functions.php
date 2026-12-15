@@ -18,7 +18,9 @@ add_action( 'after_setup_theme', 'theme_setup' );
 function register_my_menu() {
   register_nav_menu('header-menu',__( 'Header Menu' ));
   register_nav_menu('sidebar-header-menu',__( 'Sidebar Header Menu' ));
-  register_nav_menu('footer-menu',__( 'Footer menu' ));
+  register_nav_menu('footer-menu-1',__( 'Footer menu 1' ));
+  register_nav_menu('footer-menu-2',__( 'Footer menu 2' ));
+  register_nav_menu('legal-menu',__( 'Legal menu' ));
 }
 add_action( 'init', 'register_my_menu' );
 
