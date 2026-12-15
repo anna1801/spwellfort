@@ -278,6 +278,67 @@ $(function () {
         infinite: false
     });
 
+    /*==========   Testimonials Read More   ==========*/
+    // Reviews are clamped in CSS: only show the toggle where the text is actually cut off.
+    // Re-checked on Slick's setPosition (fires after resize and after a breakpoint rebuilds the looping clones).
+    function checkTestimonialClamp() {
+        $('.swf-testimonial-card:not(.is-expanded)').each(function () {
+            var review = $(this).find('.swf-testimonial-card__review p')[0];
+            $(this).find('.swf-testimonial-card__toggle').prop('hidden', review.scrollHeight <= review.clientHeight + 1);
+        });
+    }
+    checkTestimonialClamp();
+    $('.swf-testimonials-grid').on('setPosition', checkTestimonialClamp);
+
+    // Delegated, so the clones Slick recreates on breakpoint changes keep working
+    $(document).on('click', '.swf-testimonial-card__toggle', function () {
+        var $btn = $(this),
+            expanded = $btn.attr('aria-expanded') !== 'true';
+        $btn.attr('aria-expanded', expanded).text(expanded ? $btn.data('less') : $btn.data('more'));
+        $btn.closest('.swf-testimonial-card').toggleClass('is-expanded', expanded);
+        // Stop autoplay sliding the card away while it's being read
+        if (expanded) {
+            $btn.closest('.slick-initialized').slick('slickPause');
+        }
+    });
+
+    /*==========   Testimonials Dots Window   ==========*/
+    // With many reviews only a window of dots is shown, sliding to follow the active one; the edge dots shrink to hint at more
+    var dotsVisible = 5;
+    function updateDotsWindow(slick, current) {
+        if (!slick.$dots) return;
+        var $li = slick.$dots.children('li'),
+            count = $li.length,
+            windowed = count > dotsVisible;
+
+        slick.$dots.parent().toggleClass('is-windowed', windowed);
+        if (!windowed) {
+            slick.$dots.css('transform', '');
+            $li.removeClass('is-edge is-outside');
+            return;
+        }
+
+        var active = Math.floor(current / slick.options.slidesToScroll),
+            start = Math.min(Math.max(active - Math.floor(dotsVisible / 2), 0), count - dotsVisible),
+            end = start + dotsVisible - 1,
+            step = $li[1].offsetLeft - $li[0].offsetLeft;
+
+        slick.$dots.css('transform', 'translateX(' + (-start * step) + 'px)');
+        $li.each(function (i) {
+            $(this).toggleClass('is-outside', i < start || i > end)
+                .toggleClass('is-edge', (i === start && start > 0) || (i === end && end < count - 1));
+        });
+    }
+    // beforeChange moves the window alongside the slide; setPosition covers init and breakpoint rebuilds
+    $('.swf-testimonials-grid').on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+        updateDotsWindow(slick, nextSlide);
+    }).on('setPosition', function (event, slick) {
+        updateDotsWindow(slick, slick.currentSlide);
+    }).filter('.slick-initialized').each(function () {
+        var slick = $(this).slick('getSlick');
+        updateDotsWindow(slick, slick.currentSlide);
+    });
+
     /*==========  Popup Video  ==========*/
     $('.popup-video').magnificPopup({
         mainClass: 'mfp-fade',

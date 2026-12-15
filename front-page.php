@@ -900,8 +900,91 @@ get_header(); ?>
         </section>
     <?php endif; ?>
 
+    <!-- Testimonials -->
+    <?php
+        $testimonials_showhide = get_field('testimonials_showhide');
 
+        if ($testimonials_showhide && have_rows('testimonials')) :
+            $testimonials_subtitle = get_field('testimonials_subtitle');
+            $testimonials_heading = get_field('testimonials_heading');
+            $testimonials_description = get_field('testimonials_description');
+    ?>
+        <section class="swf-testimonials-section" id="testimonials">
+            <div class="swf-testimonials-container">
+                <?php if ($testimonials_subtitle || $testimonials_heading || $testimonials_description) : ?>
+                    <div class="swf-doctors-heading swf-testimonials-heading">
+                        <?php
+                            if($testimonials_subtitle) :
+                                echo '<span class="swf-doctors-eyebrow"><span></span>'.esc_html($testimonials_subtitle).'<span></span></span>';
+                            endif;
 
+                            if($testimonials_heading) :
+                                echo '<h2>'.esc_html($testimonials_heading).'</h2>';
+                            endif;
 
+                            if($testimonials_description) :
+                                echo '<p>'.nl2br(esc_html($testimonials_description)).'</p>';
+                            endif;
+                        ?>
+                    </div>
+                <?php endif; ?>
+
+                <div class="swf-testimonials-grid slick-carousel" data-slick='{"slidesToShow": 3, "slidesToScroll": 1, "autoplay": true, "autoplaySpeed": 4500, "pauseOnHover": true, "infinite": true, "speed": 750, "cssEase": "cubic-bezier(0.65, 0, 0.35, 1)", "arrows": true, "prevArrow": "#swfTestimonialsPrev", "nextArrow": "#swfTestimonialsNext", "dots": true, "appendDots": "#swfTestimonialsDots", "responsive": [ {"breakpoint": 992, "settings": {"slidesToShow": 2, "slidesToScroll": 1}}, {"breakpoint": 767, "settings": {"slidesToShow": 1, "slidesToScroll": 1}}]}'>
+                    <?php
+                        while (have_rows('testimonials')) : the_row();
+                            $name = get_sub_field('name');
+                            $location = get_sub_field('location');
+                            $review = get_sub_field('review', false);
+
+                            if(!$review) :
+                                continue;
+                            endif;
+                    ?>
+                        <figure class="swf-testimonial-card">
+                            <span class="swf-testimonial-card__quote" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 19.2c-1-1-1.6-2.4-1.6-4.3 0-3.6 2.4-7.2 6.2-9.1l.9 1.4C7.7 8.6 6.6 10.4 6.4 12c.3-.1.7-.2 1.1-.2 1.9 0 3.3 1.4 3.3 3.4S9.3 18.8 7.3 18.8c-1.1 0-2-.3-2.7-.9Zm10 0c-1-1-1.6-2.4-1.6-4.3 0-3.6 2.4-7.2 6.2-9.1l.9 1.4c-2.4 1.4-3.5 3.2-3.7 4.8.3-.1.7-.2 1.1-.2 1.9 0 3.3 1.4 3.3 3.4s-1.5 3.6-3.5 3.6c-1.1 0-2-.3-2.7-.9Z"/></svg>
+                            </span>
+
+                            <div class="swf-testimonial-card__body">
+                                <blockquote class="swf-testimonial-card__review">
+                                    <p><?php echo nl2br(esc_html($review)); ?></p>
+                                </blockquote>
+                                <button type="button" class="swf-testimonial-card__toggle" aria-expanded="false" data-more="<?php esc_attr_e('Read more', 'spwellfort'); ?>" data-less="<?php esc_attr_e('Read less', 'spwellfort'); ?>" hidden><?php esc_html_e('Read more', 'spwellfort'); ?></button>
+                            </div>
+
+                            <?php if ($name || $location) : ?>
+                                <figcaption class="swf-testimonial-card__author">
+                                    <?php if ($name) : ?>
+                                        <span class="swf-testimonial-card__avatar" aria-hidden="true"><?php echo esc_html(mb_strtoupper(mb_substr($name, 0, 1))); ?></span>
+                                    <?php endif; ?>
+                                    <span>
+                                        <?php
+                                            if($name) :
+                                                echo '<strong>'.esc_html($name).'</strong>';
+                                            endif;
+
+                                            if($location) :
+                                                echo '<span class="swf-testimonial-card__location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>'.esc_html($location).'</span>';
+                                            endif;
+                                        ?>
+                                    </span>
+                                </figcaption>
+                            <?php endif; ?>
+                        </figure>
+                    <?php endwhile; ?>
+                </div>
+
+                <div class="swf-doctors-controls swf-testimonials-controls">
+                    <button type="button" id="swfTestimonialsPrev" aria-label="<?php esc_attr_e('Previous testimonials', 'spwellfort'); ?>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+                    </button>
+                    <div class="swf-doctors-dots" id="swfTestimonialsDots"></div>
+                    <button type="button" id="swfTestimonialsNext" aria-label="<?php esc_attr_e('Next testimonials', 'spwellfort'); ?>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
 
 <?php get_footer(); ?>
