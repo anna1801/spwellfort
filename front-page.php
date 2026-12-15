@@ -839,9 +839,66 @@ get_header(); ?>
         </section>
     <?php endif; ?>
 
+    <!-- Blog -->
+    <?php
+        $blog_showhide = get_field('blog_showhide');
+        $blog_posts = $blog_showhide ? new WP_Query(array(
+            'post_type' => 'post',
+            'posts_per_page' => 3,
+            'ignore_sticky_posts' => true,
+            'no_found_rows' => true,
+        )) : null;
 
+        if ($blog_posts && $blog_posts->have_posts()) :
+            $blog_subtitle = get_field('blog_subtitle');
+            $blog_heading = get_field('blog_heading');
+            $blog_description = get_field('blog_description');
+            $blog_cta = get_field('blog_cta');
+    ?>
+        <section class="swf-blog-section" id="blog">
+            <div class="swf-blog-container">
+                <?php if ($blog_subtitle || $blog_heading || $blog_description || ($blog_cta && $blog_cta['url'])) : ?>
+                    <div class="swf-blog-header">
+                        <div class="swf-blog-heading">
+                            <?php
+                                if($blog_subtitle) :
+                                    echo '<span class="swf-doctors-eyebrow swf-homecare-eyebrow"><span></span>'.esc_html($blog_subtitle).'</span>';
+                                endif;
 
+                                if($blog_heading) :
+                                    echo '<h2>'.esc_html($blog_heading).'</h2>';
+                                endif;
 
+                                if($blog_description) :
+                                    echo '<p>'.nl2br(esc_html($blog_description)).'</p>';
+                                endif;
+                            ?>
+                        </div>
+
+                        <?php
+                            if($blog_cta && $blog_cta['url']) :
+                                echo '<div class="swf-doctors-all swf-blog-all">
+                                        <a href="'.esc_url($blog_cta['url']).'" target="'.esc_attr($blog_cta['target'] ?: '_self').'">
+                                            <span>'.esc_html($blog_cta['title'] ?: __('View All', 'spwellfort')).'</span>
+                                            <i class="icon-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    </div>';
+                            endif;
+                        ?>
+                    </div>
+                <?php endif; ?>
+
+                <div class="swf-blog-grid">
+                    <?php
+                        while ($blog_posts->have_posts()) : $blog_posts->the_post();
+                            get_template_part('template/blog-card');
+                        endwhile;
+                        wp_reset_postdata();
+                    ?>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
 
 
 

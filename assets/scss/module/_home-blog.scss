@@ -1,0 +1,373 @@
+/*----------------------
+    Home Blog
+-----------------------*/
+$swf-blue: rgb(37 170 225 / 86%);
+$swf-navy: #103e68;
+$swf-teal: #079fb7;
+$swf-muted: #526f89;
+
+.swf-blog-section {
+    position: relative;
+    padding: 100px 0;
+    overflow: hidden;
+    background: #fff;
+    font-family: "DM Sans", Arial, sans-serif;
+    color: $swf-navy;
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 950px) {
+        padding: 70px 0;
+    }
+
+    @media (max-width: 600px) {
+        padding: 50px 0;
+    }
+}
+
+.swf-blog-container {
+    width: min(1250px, calc(100% - 40px));
+    margin: 0 auto;
+
+    @media (max-width: 600px) {
+        width: calc(100% - 30px);
+    }
+}
+
+// Heading on the left, View All button on the right
+.swf-blog-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 40px;
+    margin-bottom: 50px;
+
+    @media (max-width: 767px) {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 34px;
+    }
+}
+
+.swf-blog-heading {
+    max-width: 680px;
+
+    h1,
+    h2 {
+        margin: 0 0 16px;
+        color: $swf-navy;
+        font-size: clamp(34px, 4vw, 52px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+    }
+
+    > p {
+        margin: 0;
+        color: $swf-muted;
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    @media (max-width: 600px) {
+        h1,
+        h2 {
+            font-size: 32px;
+            letter-spacing: -.8px;
+        }
+
+        > p {
+            font-size: 14px;
+            line-height: 1.75;
+        }
+    }
+}
+
+// Reuses the Doctors "View All" pill, without its top margin
+.swf-blog-all {
+    flex-shrink: 0;
+    margin-top: 0;
+}
+
+// 3 cards per row
+.swf-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+
+    @media (max-width: 991px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    @media (max-width: 680px) {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+}
+
+.swf-blog-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(16, 62, 104, .07);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 16px 40px rgba(20, 72, 105, .08);
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 50px rgba(20, 72, 105, .14);
+
+        .swf-blog-card__media img {
+            transform: scale(1.04);
+        }
+    }
+}
+
+.swf-blog-card__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #eff8fc;
+
+    // Posters keep their headline: crop a little above centre
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%;
+        transition: transform .4s ease;
+    }
+}
+
+.swf-blog-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px 28px 30px;
+
+    h3 {
+        display: -webkit-box;
+        margin: 0 0 10px;
+        overflow: hidden;
+        font-size: 21px;
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -.3px;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+
+        a {
+            color: $swf-navy;
+            transition: color .2s;
+
+            &:hover {
+                color: $swf-teal;
+            }
+        }
+    }
+
+    > p {
+        display: -webkit-box;
+        margin: 0 0 22px;
+        overflow: hidden;
+        color: $swf-muted;
+        font-size: 15px;
+        line-height: 1.7;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+    }
+
+    @media (max-width: 600px) {
+        padding: 22px 22px 26px;
+
+        h3 {
+            font-size: 19px;
+        }
+
+        > p {
+            font-size: 14px;
+        }
+    }
+}
+
+// Tags and date
+.swf-blog-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-bottom: 14px;
+}
+
+// First tag pink, second blue
+.swf-blog-card__tag {
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: #fde8f0;
+    color: #ea5a91;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    line-height: 1;
+    transition: background .2s, color .2s;
+
+    + .swf-blog-card__tag {
+        margin-left: -6px;
+        background: #e3f4fc;
+        color: #1f93c4;
+    }
+
+    &:hover,
+    + .swf-blog-card__tag:hover {
+        background: $swf-navy;
+        color: #fff;
+    }
+}
+
+.swf-blog-card__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: $swf-muted;
+    font-size: 13px;
+    font-weight: 600;
+
+    i {
+        color: $swf-teal;
+        font-size: 12px;
+    }
+}
+
+.swf-blog-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    color: $swf-teal;
+    font-size: 14px;
+    font-weight: 800;
+
+    i {
+        font-size: 11px;
+        line-height: 1;
+        transition: transform .2s;
+    }
+
+    &:hover {
+        color: $swf-navy;
+
+        i {
+            transform: translateX(3px);
+        }
+    }
+}
+
+/*----------------------
+    Blog listing page
+-----------------------*/
+.swf-blog-page {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(234, 90, 145, .07), transparent 26%),
+        radial-gradient(circle at 0% 100%, rgba(37, 170, 225, .10), transparent 30%),
+        #f3faff;
+}
+
+.swf-blog-page__heading {
+    margin: 0 auto 50px;
+    text-align: center;
+
+    @media (max-width: 600px) {
+        margin-bottom: 34px;
+    }
+}
+
+.swf-blog-empty {
+    color: $swf-muted;
+    font-size: 16px;
+    text-align: center;
+}
+
+.swf-blog-pagination {
+    margin-top: 50px;
+
+    .screen-reader-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .page-numbers {
+        display: grid;
+        place-items: center;
+        min-width: 46px;
+        height: 46px;
+        padding: 0 14px;
+        border: 1px solid rgba(37, 170, 225, .3);
+        border-radius: 40px;
+        background: #fff;
+        color: $swf-navy;
+        font-size: 15px;
+        font-weight: 800;
+        transition: background .2s, border-color .2s, color .2s;
+
+        &.current,
+        &:hover {
+            border-color: $swf-navy;
+            background: $swf-navy;
+            color: #fff;
+        }
+
+        &.dots {
+            border: 0;
+            background: none;
+            color: $swf-muted;
+        }
+
+        i {
+            font-size: 11px;
+        }
+    }
+
+    // Same arrow icon, flipped for Previous
+    .prev i {
+        transform: scaleX(-1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .swf-blog-card,
+    .swf-blog-card__media img,
+    .swf-blog-card__more i,
+    .swf-blog-pagination .page-numbers {
+        transition: none;
+    }
+
+    .swf-blog-card:hover {
+        transform: none;
+
+        .swf-blog-card__media img {
+            transform: none;
+        }
+    }
+}
